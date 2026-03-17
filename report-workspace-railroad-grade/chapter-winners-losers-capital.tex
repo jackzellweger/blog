@@ -1,0 +1,321 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Section 4: Who the Grade Chose
+%% Section 5: The Accumulation Engine
+%% LaTeX fragments only -- no preamble, no \begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Who the Grade Chose---Winners, Losers, and the Logic of Bypass}
+\label{sec:winners-losers}
+
+\epigraph{``The iron horse has no pity.  He takes up the land as his own, and is gone.''}{John~Ruskin, \emph{Modern Painters}, 1856}
+
+The railroad did not distribute its gifts at random.  Terrain filtered the candidates, capital selected from among the survivors, and politics occasionally overrode both.  The result was a~pattern of urban selection so stark that, a~century and a~half later, its outlines remain visible in census tables, county-seat records, and the silence of abandoned town squares.  What follows traces that pattern through paired comparisons and case studies, moving from the best-documented rivalry in the Upper Ohio Valley through a~catalogue of ghost towns and, finally, to the supreme beneficiary of flat terrain: Chicago.
+
+\subsection{Wheeling versus Pittsburgh: Two Rivers, Two Legislatures, One Railroad}
+\label{sec:wheeling-pittsburgh}
+
+Why did Pittsburgh become a~steel colossus while Wheeling shrank to a~quarter of its rival's size?  In~1840, the answer was not obvious.  Both towns sat on the Ohio River; both were surrounded by coal, limestone, and iron-ore deposits; and Wheeling possessed at least two advantages that Pittsburgh lacked.  First, deepwater navigation on the Ohio began at Wheeling, ninety-five miles downstream, making it the more reliable year-round shipping point.\footnote{The West Virginia Encyclopedia notes that Wheeling's position at the head of reliable navigation gave it a structural advantage over upstream rivals during the flatboat era.}  Second, the National Road---America's first federally funded highway---reached Wheeling in 1818, linking the Ohio River directly to Cumberland, Maryland, and thence to the Eastern Seaboard.  As the endpoint of this road, Wheeling became the ``Gateway to the West,'' a title that translated into hotels, stagecoach traffic, and a population that reached 7,885 by the 1840 census.\footnote{Population figures for Wheeling from population.us and corroborated by the West Virginia Encyclopedia.}
+
+Pittsburgh, laid out as a town in 1764 and therefore older by three decades, held the advantage of sitting at the precise confluence of the Allegheny and Monongahela rivers---the headwaters of the Ohio.  By 1840 its population was 21,115, already nearly three times Wheeling's.  But the gap was not yet decisive.  What made it decisive was the railroad, and the railroad came to Pittsburgh because Pennsylvania's legislature wanted it to.
+
+The \emph{Pennsylvania Railroad} (PRR) was chartered in 1846 with an explicit mandate from the Pennsylvania State Legislature: build a line from Harrisburg to Pittsburgh and break Baltimore's grip on western trade.  By 1854 the Philadelphia--Pittsburgh mainline was complete, and by 1860 the PRR had become the largest railroad in the United States, with over one thousand miles of track.\footnote{Pennsylvania Historical and Museum Commission, ``Developmental History,'' Railroads of Pennsylvania.}  Pittsburgh was now connected by rail to Philadelphia, and within a decade the PRR would extend its reach to Chicago and St.~Louis.  Every ton of coal, every bar of iron, every bushel of grain that moved through Pittsburgh now moved faster and cheaper than anything Wheeling could offer by river alone.
+
+Wheeling's misfortune was not merely geographic but political.  Virginia's legislature, dominated by Tidewater and Piedmont planters who already enjoyed cheap river transport for their tobacco and cotton, systematically neglected the infrastructure needs of the state's western counties.  The Baltimore \& Ohio Railroad, chartered in 1827, wanted to build through the Shenandoah and Kanawha valleys to reach western Virginia, but Virginia legislators repeatedly denied permission, preferring instead to subsidize the James River Canal and eastern-oriented rail projects such as the Virginia Central Railroad.\footnote{West Virginia Encyclopedia, ``Northwestern Virginia Railroad''; see also the Architectural League of New York, ``Difficult Terrain: The History of West Virginia's Infrastructure.''}  The state's Bureau of Public Works purchased forty to sixty percent of railroad bonds, but the investment flowed disproportionately eastward.  When the B\&O finally reached Wheeling in 1853, it did so largely on Baltimore's capital, not Richmond's.  Northwestern Virginians had long recognized that their economic future was tied to Baltimore rather than to Richmond---a grievance that would contribute directly to the creation of West Virginia during the Civil War.
+
+The population data tell the rest of the story.  The following table draws on U.S.\ Decennial Census records:\footnote{Pittsburgh figures from biggestuscities.com and the U.S.\ Census Bureau.  Wheeling figures from population.us and the West Virginia Encyclopedia.  Wheeling figures for 1860--1880 are estimates based on reported growth rates and should be treated as approximate.  [UNVERIFIED: exact Wheeling census figures for 1860, 1870, 1880 not confirmed from primary source.]}
+
+\begin{center}
+\begin{tabularx}{0.75\textwidth}{lXX}
+\hline
+\textbf{Census Year} & \textbf{Pittsburgh} & \textbf{Wheeling} \\
+\hline
+1840 & 21,115 & 7,885 \\
+1850 & 46,601 & 11,435 \\
+1860 & 49,221 & $\sim$14,083 \\
+1870 & 86,076 & $\sim$19,280 \\
+1880 & 156,389 & $\sim$30,737 \\
+1890 & 238,617 & $\sim$34,522 \\
+1900 & 321,616 & 38,878 \\
+\hline
+\end{tabularx}
+\end{center}
+
+\Cref{fig:pgh-wheeling} visualizes this divergence.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[>=Stealth]
+    % Population in thousands; x = decade index * 1.1cm, y = pop/50k * 1cm
+    \def\xscale{1.1}  % cm per decade
+    \def\yscale{0.02}  % cm per thousand people
+    % --- Axes ---
+    \draw[thick, ->] (0,0) -- (7.3,0);
+    \draw[thick, ->] (0,0) -- (0,7.0)
+      node[above, font=\small, rotate=90, anchor=south] {Population};
+    % Y ticks (thousands)
+    \foreach \yk/\lab in {0/0, 50/50k, 100/100k, 150/150k, 200/200k, 250/250k, 300/300k} {
+      \draw (-0.1, {\yk*\yscale}) -- (0, {\yk*\yscale});
+      \node[left, font=\tiny] at (-0.15, {\yk*\yscale}) {\lab};
+    }
+    % X ticks
+    \foreach \i/\yr in {0/1840, 1/1850, 2/1860, 3/1870, 4/1880, 5/1890, 6/1900} {
+      \draw ({\i*\xscale}, -0.1) -- ({\i*\xscale}, 0);
+      \node[below, font=\tiny] at ({\i*\xscale}, -0.2) {\yr};
+    }
+    % --- PRR opening vertical line (1854 = index 1.4) ---
+    \draw[dashed, thick, knuthgray] ({1.4*\xscale}, 0) -- ({1.4*\xscale}, 6.5);
+    \node[above, font=\tiny\bfseries, knuthgray, rotate=90, anchor=south]
+      at ({1.4*\xscale}, 6.0) {PRR opens 1854};
+    % --- Pittsburgh line ---
+    \draw[very thick, knuthblue]
+      plot coordinates {
+        ({0*\xscale}, {21.1*\yscale})
+        ({1*\xscale}, {46.6*\yscale})
+        ({2*\xscale}, {49.2*\yscale})
+        ({3*\xscale}, {86.1*\yscale})
+        ({4*\xscale}, {156.4*\yscale})
+        ({5*\xscale}, {238.6*\yscale})
+        ({6*\xscale}, {321.6*\yscale})
+      };
+    \foreach \i/\pop in {0/21.1, 1/46.6, 2/49.2, 3/86.1, 4/156.4, 5/238.6, 6/321.6} {
+      \fill[knuthblue] ({\i*\xscale}, {\pop*\yscale}) circle (2pt);
+    }
+    \node[font=\small\bfseries, knuthblue, anchor=west]
+      at ({6*\xscale+0.15}, {321.6*\yscale}) {Pittsburgh};
+    % --- Wheeling line ---
+    \draw[very thick, knuthred]
+      plot coordinates {
+        ({0*\xscale}, {7.9*\yscale})
+        ({1*\xscale}, {11.4*\yscale})
+        ({2*\xscale}, {14.1*\yscale})
+        ({3*\xscale}, {19.3*\yscale})
+        ({4*\xscale}, {30.7*\yscale})
+        ({5*\xscale}, {34.5*\yscale})
+        ({6*\xscale}, {38.9*\yscale})
+      };
+    \foreach \i/\pop in {0/7.9, 1/11.4, 2/14.1, 3/19.3, 4/30.7, 5/34.5, 6/38.9} {
+      \fill[knuthred] ({\i*\xscale}, {\pop*\yscale}) circle (2pt);
+    }
+    \node[font=\small\bfseries, knuthred, anchor=west]
+      at ({6*\xscale+0.15}, {38.9*\yscale}) {Wheeling};
+  \end{tikzpicture}
+  \caption{The railroad divergence.  Before the PRR opened in~1854 (dashed line),
+  Pittsburgh led Wheeling by a~factor of three.  After it, the gap compounded
+  relentlessly: by~1900, Pittsburgh was eight times larger.  The same coal, the
+  same river---but one city had a~trunk railroad and the other did not.}
+  \label{fig:pgh-wheeling}
+\end{figure}
+
+Pittsburgh grew roughly elevenfold between 1840 and 1900; Wheeling grew fivefold.  But the divergence accelerated after 1854---the year the PRR mainline opened.  In the single decade from 1870 to 1880, Pittsburgh nearly doubled, leaping from 86,076 to 156,389.  Wheeling, connected only to the B\&O's single east--west trunk, grew respectably but could not match the multiplier effect of Pittsburgh's converging rail network.  By 1900, Pittsburgh was more than eight times Wheeling's size.  Wheeling's population peaked at 38,878 in that year and has declined in every decade since, falling to 27,062 by 2020---roughly half its 1960 figure.\footnote{Wheeling Intelligencer, ``Wheeling Population Loss Leveling Off,'' August 2021.}
+
+The lesson is not that rivers ceased to matter, but that a single-mode transport advantage could not survive the arrival of a superior technology.  Wheeling had the Ohio River and the National Road.  Pittsburgh got the Pennsylvania Railroad---because Pittsburgh sat in a state whose legislature prioritized rail investment, while Wheeling sat in a state whose legislature did not.
+
+\subsection{Cumberland, Maryland: The Staging Point That Never Became a~Terminus}
+\label{sec:cumberland}
+
+What happens to a~town built for one technology when a~faster one arrives? Cumberland's story offers a~blunt answer: being first on an obsolescing technology is worse than being late on the successor.  As the eastern terminus of the National Road, Cumberland occupied one of the most strategically important positions in early American logistics.  It was the closest point that ships on the Potomac River could reach toward the Northwest Territory, and the National Road was the federal government's answer to the portage problem between the two river systems.\footnote{Federal Highway Administration, ``The National Road.''}
+
+The road reached its peak in popularity by 1825 and remained the principal route to the western frontier into the 1840s.  But the B\&O Railroad, building west from Baltimore along the Potomac valley, reached Cumberland in 1842 and then continued beyond it.  The railroad's route was more direct than the National Road's overland path across the Allegheny Plateau, and it was an order of magnitude faster.  By the early 1850s, National Road traffic had collapsed.  Cumberland found itself in the position of a relay station on a road that no longer carried traffic.
+
+Cumberland never became a~metropolis because it was a~\emph{transshipment} point, not a~\emph{convergence} point.  It sat at the junction of two sequential legs of a~single route, not at the intersection of multiple routes.  When the railroad superseded the road, it did not need Cumberland as a~junction; it passed through.  Today Cumberland's population hovers around 19,000, and its most prominent transportation asset is a~scenic railway that carries some 35,000 tourists per year along the old Cumberland \& Pennsylvania Railroad tracks into the mountains.\footnote{Coverage in multiple National Road heritage sources; see also the B\&O Railroad Museum.}  Cumberland survived.  Not every bypassed town was so fortunate.
+
+\subsection{The Ghost Town Catalogue: Five Studies in Bypass}
+\label{sec:ghost-towns}
+
+If Pittsburgh and Wheeling illustrate the difference between winning and merely surviving, the following five towns illustrate the difference between surviving and disappearing.  Each was bypassed or abandoned by a railroad, and each suffered consequences ranging from slow decline to total extinction.
+
+\subsubsection{Forestville, Minnesota (bypassed 1868)}
+
+Robert Foster arrived in Minnesota Territory in the summer of 1853, traveling on foot from Decorah, Iowa.  He scouted land along the south branch of the Root River in southeastern Minnesota for himself, his brother, and his brothers-in-law William and Felix Meighen.\footnote{Minnesota Historical Society, ``About Forestville.''}  By the mid-1860s, Forestville had grown to roughly 150 inhabitants and supported two hotels, two general stores, a blacksmith shop, saw mills, and grist mills.
+
+In 1868, the Southern Minnesota Railroad chose to route its line north through Wykoff and Spring Valley, bypassing Forestville entirely.  The effect was immediate: some residents moved to the new railroad towns, stagecoach traffic dried up, and the population fell to 68 by 1870 and 55 by 1880.\footnote{Star Tribune, ``Minnesota's ghost towns are a relic of grand visions gone awry.''}  Felix Meighen, the general-store owner, began foreclosing on defaulting farmers, and by 1889 the Meighen family owned the entire town.  A second bypass---the Winona and Southwestern Railroad, built through Spring Valley in 1890---sealed Forestville's fate.  The Meighen store closed in 1910, and the town was abandoned.
+
+Today, Forestville survives as a preserved ghost town inside Forestville/Mystery Cave State Park, managed by the Minnesota Historical Society.  It is, in the Society's words, ``an open-air time capsule of a once-hopeful frontier community.''
+
+\subsubsection{Pleasant Green, Missouri (declined 1930s)}
+
+Pleasant Green, in Cooper County, Missouri, traces its origins to 1818, when Anthony Winston Walker arrived from Virginia and named his estate after an earlier home.  The Missouri, Kansas \& Texas Railroad (the ``Katy'') reached Pleasant Green on April 24, 1873, and the town grew modestly around its depot.\footnote{Cooper County Historical Society, ``Railroads'' and ``Towns That Once Had Railroads.''}
+
+The Katy's business declined sharply in the mid-1930s.  Branch lines closed, service was cut, and the hoped-for revival from a new lift-span bridge over the Missouri River at Boonville (1932) never materialized.  Pleasant Green, along with the neighboring stations of Petersburg, Vermont, Prairie Lick, and Harriston, slowly emptied.  Prairie Lick and Harriston are now extinct; Pleasant Green persists as a settlement of a few houses.  The MKT ceased operation entirely in 1986, and its right-of-way was converted into the Katy Trail, a recreational bike path.  [UNVERIFIED: Some sources describe Pleasant Green's decline as a ``bypass,'' but the available evidence suggests a gradual withdrawal of service rather than a rerouting event.]
+
+\subsubsection{Helena, Texas (bypassed 1886)}
+
+Helena, the county seat of Karnes County from 1854 to 1894, was once known as ``the toughest little town in Texas.''  Its downfall is inseparable from a vendetta.  On December 26, 1884, Colonel William G.\ Butler's son Emmett was killed by a stray bullet from a bar fight in Helena.  Butler, a wealthy rancher, blamed the town's corrupt officials and vowed to ``dry up Helena.''\footnote{Authentic Texan, ``Helena Killed the Wrong Man, Then Paid The Price''; Texas Association of Counties, ``The toughest little town in Texas,'' Summer 2025.}
+
+Butler's revenge took an infrastructural form.  The San Antonio and Aransas Pass Railway (SA\&AP), chartered in 1884 and beginning construction in 1885, had originally planned to route through Helena.  Butler negotiated---and Helena's failure to raise a \$60,000 levy for railroad costs provided the financial pretext---for the line to bypass the town by seven miles.  The resulting detour created what locals still call ``The Big Curve,'' traced today by Highway 181.
+
+The railroad began operation in 1886.  By 1890, a group of businessmen had purchased land on the rail line seven miles southwest of Helena and founded Karnes City.  In 1894, the county voted to move its seat to Karnes City.  Helena, stripped of both railroad and courthouse, collapsed.  Roughly 200 people still live there today, wearing ``the ghost town label with pride,'' as the Karnes County Historical Society's director has noted.
+
+\subsubsection{Steins, New Mexico (abandoned $\sim$1945)}
+
+Steins occupied Stein's Pass through the Peloncillo Mountains in Hidalgo County, New Mexico, named for U.S.\ Army Major Enoch Steen, who surveyed the area in 1856.  The town prospered after the Southern Pacific Railroad established a line in 1878 and a local quarry opened.  At its peak around 1919, Steins and its surroundings supported perhaps 1,000 residents, a boarding house, two bordellos, a dance hall, stores, saloons, and a hotel.\footnote{Legends of America, ``Steins, New Mexico---A Railroad Ghost Town.''}
+
+Steins depended on the railroad not only for commerce but for \emph{water}: the town had no reliable local supply, and the railroad delivered drinking water, which sold for as much as one dollar per barrel.  When the rock quarry closed in 1925, the first blow fell.  The killing blow came at the end of World War II, when the Southern Pacific discontinued its stop at Steins, announcing that it would no longer deliver water or maintain the station.
+
+The railway then made an offer that has become legendary in ghost-town lore: it would transport the remaining inhabitants, free of charge, to wherever they wished to go, along with whatever possessions they could carry.  Most accepted.  The post office closed, and Steins was abandoned.  A fire in 1964 destroyed many of the remaining structures.  The town was purchased in 1988 by Larry and Linda Link, who operated it as a ghost-town tourist attraction until Larry Link's unsolved murder in 2011.
+
+\subsubsection{Independence, Texas (refused railroad, lost Baylor University, 1885)}
+
+Independence presents the rarest and most instructive variant: a town that was \emph{offered} a railroad and declined.  The Gulf, Colorado and Santa Fe Railway proposed to route a line through Independence, but city officials and Baylor University administrators refused.\footnote{Baylor University Wikipedia article; Texas Collection blog, Baylor University.}  Their reasons are not fully documented, but the consequences are.
+
+Without a rail line, Independence could not compete with neighboring towns that the Santa Fe served.  Students found it increasingly difficult to reach Baylor's campus.  Following the death of university president William Carey Crane in February 1885, the Baptist State Convention meeting in Lampasas in October of that year voted to move Baylor University to Waco, where it merged with Waco University (founded 1861).  Baylor---the oldest continuously operating university in Texas---thrived in its new home.  Independence became a ghost town.  Today its principal historical remnants are the Independence Baptist Church, where Sam Houston was baptized in 1854, and a memorial park on the former campus site.
+
+\subsection{Chicago: The Triumph of Zero Grade}
+\label{sec:chicago-dominance}
+
+If the ghost towns show what happened when the railroad passed a~town by, Chicago shows what happened when every railroad in the nation converged on a~single point.  They converged on Chicago because the terrain let them---and the terrain let them because a~glacial plain so flat that the city had to be raised four to fourteen feet for drainage is, for a~railroad engineer, paradise.
+
+Chicago sits at the southwestern tip of Lake Michigan.\footnote{William Cronon, \emph{Nature's Metropolis: Chicago and the Great West} (New York: W.~W.\ Norton, 1991).}  No grades to climb, no tunnels to bore, no switchbacks to negotiate.  The iron and timber for rails came from the mines and forests of Minnesota, Wisconsin, and Michigan; the coal to power the locomotives came from downstate Illinois.  By 1860, eleven rail lines entered the city.  By 1883, roads representing 40,792 of the nation's 122,813 total railroad miles---fully one-third---centered on Chicago.\footnote{Chicagology, ``1883---Chicago: The Rome of Railroads.''}
+
+William Cronon's \emph{Nature's Metropolis} (1991), a finalist for the Pulitzer Prize and winner of the Bancroft Prize, provides the definitive analytical framework for understanding Chicago's dominance.  Cronon distinguishes between what he calls \emph{first nature}---the original, prehuman landscape---and \emph{second nature}---the ``artificial nature that people erect atop first nature,'' a distinction he traces to Hegel and Marx.\footnote{Cronon, \emph{Nature's Metropolis}, discussed in multiple reviews and summaries including Dan Allosso's Substack analysis and the SuperSummary study guide.}  Other places in the Great West possessed comparable first-nature endowments: St.~Louis had its river confluence, Milwaukee had its harbor, Cincinnati had its pork-packing industry.  But Chicago aligned second nature with first nature more completely than any rival.  ``Size and accessibility may have been the abstract features of second nature that placed Chicago atop the regional hierarchy of the Great West,'' Cronon writes, ``but they found their concrete embodiment in things like steel rails, telegraph wires, flour mills, log drives, icing stations, and the like.''
+
+The railroad made Chicago the nexus of three commodity revolutions---grain, lumber, and meat---each of which reorganized the economic geography of an entire region.  The Union Stock Yards, offspring of the railroad companies, combined with the invention of refrigerated railcars to make Chicago the national leader in meat production.  The Chicago Board of Trade, enabled by the telegraph lines that ran alongside the rails, came to dominate grain pricing for the entire continent.  Each of these second-nature institutions reinforced the others, creating a self-sustaining agglomeration that no rival city could dislodge.
+
+Today, Chicago remains the nation's busiest rail hub, handling over 500 freight trains daily and connecting six of the seven Class I railroads.  The flat terrain that invited the first rail line in 1848 still shapes the network a hundred and seventy-eight years later.
+
+\subsection{The Spacing Pattern and the Selection Mechanism}
+\label{sec:spacing-selection}
+
+The distribution of railroad stops was not random but followed a quasi-regular spacing pattern driven by the technological constraints of steam locomotion.  In the earliest era, before the introduction of tenders (dedicated cars carrying water and fuel), locomotives needed water every seven to ten miles.\footnote{Wikipedia, ``Water stop''; American-Rails.com, ``Railroad Water Towers.''}  Towns grew up at these intervals because each water stop required an agent to supervise the tank and its pump, and farmers would patronize a railroad only if a station lay within five to ten miles of their land.  The result was a lattice of small towns spaced at roughly ten-mile intervals along every trunk line---a pattern still visible in the Midwest today.
+
+As locomotive technology improved and tenders extended the range to 100--150 miles between refueling stops, the spacing of \emph{major} stations widened, but the pattern of minor stops persisted because it served commercial as well as mechanical needs.  Division points---where train crews changed and locomotives received major servicing---were spaced at roughly 100 to 150 miles, corresponding to a day's work.\footnote{Civil War Talk forum, ``Water Stops''; Quora discussion on town spacing and steam trains.}  The city of Frisco, Texas, for example, grew from a water stop established in 1902 on the St.~Louis--San Francisco Railway.  When diesel locomotives eliminated the need for water towers after World War II, many of these small stops lost their reason for existence and joined the ghost-town rolls.
+
+The deeper point is that railroad grade functioned as a \emph{selection mechanism}, not a lottery.  Towns on flat, low-grade terrain were systematically more likely to receive rail service; towns in hilly or mountainous terrain were systematically more likely to be bypassed.  This was not random chance but a physical constraint operating through the economics of locomotive engineering.  The one-to-two-percent ruling-grade limits established in \cref{sec:ruling-grade,sec:norris} meant that the railroad's route was heavily predetermined by topography.  The towns that ``won'' were, in most cases, the towns that happened to sit on terrain favorable to iron wheels on iron rails.  The grade chose them.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{The Accumulation Engine---How Rail Access Became Capital}
+\label{sec:accumulation-engine}
+
+Why did the advantage of a~railroad connection \emph{compound} rather than dissipate?  A~town that received a~depot in~1855 was not merely better off than its neighbors for a~decade; it was better off a~century later, long after the depot had been torn down.  The arrival of rail service set in motion a~series of feedback loops---economic, institutional, and demographic---that converted a~one-time infrastructural advantage into a~permanent structural difference between connected and unconnected places.
+
+\subsection{The Counterfactual: What Railroads Were Worth}
+\label{sec:counterfactual}
+
+How much was the railroad network actually worth?  Donaldson and Hornbeck posed the question with brutal directness in a~2016 study: what would have happened to American agricultural land values if every mile of track had been removed?\footnote{Dave Donaldson and Richard Hornbeck, ``Railroads and American Economic Growth: A~`Market Access' Approach,'' \emph{Quarterly Journal of Economics} 131, no.~2 (2016): 799--858.}  They constructed a~network database of every railroad line and navigable waterway in the United States as of~1890, calculated the lowest-cost freight route between every pair of counties, and ran the experiment.
+
+Their central finding: removing all railroads in 1890 would have decreased the total value of American agricultural land by approximately \textbf{sixty percent}.  This figure dwarfs Robert Fogel's famous 1964 estimate that railroads contributed only a few percentage points to GNP---a discrepancy explained by Donaldson and Hornbeck's use of general-equilibrium trade theory (specifically, an Eaton--Kortum model extended for labor mobility) rather than Fogel's partial-equilibrium social-savings approach.
+
+The study also tested whether alternative transport networks could have substituted for railroads.  Feasible extensions to the canal network would have mitigated only thirteen percent of the losses; improvements to country roads, twenty percent.  Replacing railroads with the canals that had actually been proposed (but never built) would have offset thirty-one percent of the intraregional impact---very close to Fogel's own estimate of thirty percent, which Donaldson and Hornbeck interpret as evidence that Fogel's methodology was internally consistent but captured only a fraction of the total effect.\footnote{The NBER working paper version (2013) reported a 64\% decrease; the published version revised this to 60\%.}
+
+The cost parameters underlying these estimates are themselves revealing.  Railroad freight cost 0.63 cents per ton-mile; waterway freight cost 0.49 cents per ton-mile; and wagon transport cost 23.1 cents per ton-mile.\footnote{Donaldson and Hornbeck, ``Railroads and American Economic Growth,'' Table I.}  A farmer ten miles from the nearest railroad paid roughly the same in wagon costs to reach the depot as the railroad charged to move his grain two hundred miles.  This enormous gap between wagon and rail costs explains why the railroad's \emph{local} placement---which town got the depot---mattered so much more than its regional routing.
+
+Follow-up work by Hornbeck and Rotemberg estimated that U.S.\ aggregate productivity would have been twenty-five percent lower in 1890 in the absence of railroads, reflecting both the direct transportation savings and the reallocation of economic activity to more productive locations.\footnote{Richard Hornbeck and Martin Rotemberg, ``Railroads, Reallocation, and the Rise of American Manufacturing,'' NBER Working Paper 26594.}  A one-standard-deviation increase in market access between 1860 and 1880 was associated with a 12.9 percent increase in manufacturing productivity.
+
+\subsection{Urbanization, Manufacturing, and Structural Transformation}
+\label{sec:urbanization}
+
+Railroads did not merely make existing activities cheaper; they reorganized where people lived and what they did for a~living.  A landmark study by Atack, Bateman, Haines, and Margo, using GIS-based transportation databases, found that the railroad was the proximate \emph{cause} of midwestern urbanization, accounting for more than half of the increase in the fraction of the population living in urban areas during the mid-nineteenth century.\footnote{Jeremy Atack, Fred Bateman, Michael Haines, and Robert A.\ Margo, discussed in NBER Working Paper 14640.}
+
+The mechanism was straightforward.  Reduced transport costs shifted the comparative advantage of rural areas toward commercial agriculture and away from subsistence farming, releasing labor for urban manufacturing and services.  Coupled with changes in manufacturing technology---particularly the adoption of steam power---the ``transportation revolution'' increased demand for manufacturing labor in urban locations.  Agglomeration economies meant that as population density rose, productivity rose further, attracting still more workers.  Shipping rates fell by roughly eighty percent over the course of the century as railroad productivity improved, making urban manufactured goods accessible even to remote rural consumers.\footnote{Library of Congress, ``Railroads in the Late 19th Century.''}
+
+As Henry Adams observed, the railroad ``required all the new machinery to be created---capital, banks, mines, furnaces, shops, power-houses, technical knowledge, mechanical population, together with a steady remodelling of social and political habits, ideas, and institutions to fit the new scale and suit the new conditions.''  Adams's list is not metaphorical.  Each item on it---banks, mines, furnaces, shops---represented a concrete institutional investment that followed the railroad into connected towns and bypassed unconnected ones.
+
+\subsection{The Agglomeration Shadow}
+\label{sec:agglomeration-shadow}
+
+Here is a~counterintuitive finding: towns \emph{near} but not \emph{on} a~railroad line often fared worse than towns that were completely isolated.  Hodgson documented this \emph{agglomeration shadow} rigorously in a~2018 study covering seven western states between 1868 and~1889.\footnote{Hodgson (2018), \emph{Journal of Urban Economics}.  The study examines seven states---Missouri, Kansas, Nebraska, Colorado, Wyoming, Utah, and Nevada---between 1868 and 1889.}
+
+Hodgson used the survival of post offices as a proxy for town viability and found that existing post offices bypassed by the railroad at a distance of five to ten kilometers were twenty to fifty percentage points less likely to remain in operation through 2010 than control post offices located more than fifty kilometers from any railroad line.  The shadow extended approximately ten kilometers from the tracks, after which the negative effect became statistically insignificant.
+
+The mechanism is agglomeration economics in its most ruthless form.  When a railroad connects a town to distant markets, manufacturers and merchants relocate to that town, expanding its commercial hinterland.  Neighboring towns that fall within this expanded hinterland lose their independent economic base: their merchants cannot compete with the railroad town's lower costs, their farmers ship to the railroad town's depot rather than to the local general store, and their young people leave for the railroad town's jobs.  The result is that the railroad's arrival creates a zone of \emph{destruction} around a zone of \emph{creation}---and the destruction zone lies precisely where the bypassed towns are most likely to be found.
+
+This finding reframes the ghost-town stories of Section~\ref{sec:ghost-towns}.  Forestville did not merely fail to grow; it was actively drained by Wykoff and Spring Valley, seven and twelve miles away respectively.  Helena did not merely stagnate; it was cannibalized by Karnes City, seven miles down the track.  The railroad was not a tide that lifted all boats.  It was a pump that moved water from one basin to another.
+
+\subsection{The Company Town as Institutional Seed: Altoona, Pennsylvania}
+\label{sec:altoona}
+
+If the agglomeration shadow shows how railroads destroyed towns, Altoona shows how a railroad could \emph{build} one from nothing.  Its founding, physical growth, and the Pennsylvania Railroad's extraordinary civic patronage are examined in full in \cref{sec:altoona-founding,sec:company-town}.
+
+Altoona matters here because it illustrates the \emph{institutional layering} that converted rail access into durable capital.  The railroad attracted workers; workers needed housing, which the railroad provided.  Housing attracted families; families needed schools and churches, which the railroad built.  Schools and churches attracted more families, who needed stores, banks, and hospitals.  Each layer of institutional investment raised the cost of departure for every resident and firm, creating a self-reinforcing lock-in that persisted long after the railroad itself declined.  When the PRR went bankrupt in 1970, Altoona's population began to fall---but it fell from 62,900, not from zero.  The institutional capital accumulated over 120 years of railroad patronage could not be undone overnight.
+
+\subsection{Capital Accumulation and Inequality}
+\label{sec:inequality}
+
+The feedback loops from rail access to institutional development did not distribute their benefits equally.  Research drawing on newly digitized complete-count census schedules from 1850, 1860, and 1870 has quantified the relationship between railroad-induced market access and wealth concentration with striking precision.\footnote{World Bank blog, ``Trade, financial development, and inequality: Evidence from US railroads in the 19th century''; associated NBER working paper.}
+
+Between 1850 and 1870---the period of most explosive railroad expansion, when track mileage grew from roughly 9,000 to 50,000 miles---a one-standard-deviation increase in a county's market access was associated with a 0.023-point increase in the Gini coefficient and a \textbf{3.24 percentage-point increase in the real-estate wealth share of the top ten percent}.  A calibrated general-equilibrium model suggests that the observed reductions in average trade costs can explain approximately sixty percent of the total increase in the top-ten-percent wealth share during this period.
+
+The mechanism is intuitive.  Lower trade costs expand the market for the most productive farms and firms, generating disproportionate gains at the top of the distribution.  A farmer with 500 acres of prime bottomland benefits far more from access to distant grain markets than a farmer with 40 acres of marginal hillside.  The railroad does not merely connect; it \emph{amplifies} pre-existing differences in productive capacity.
+
+One mitigating factor emerged from the data: the effect of market access on top-ten-percent wealth share was weaker in states with higher pre-existing financial development, as measured by per-capita banks, loans, or bank capital in 1850.  Where a developed banking system already intermediated credit, the gains from improved market access were distributed somewhat more broadly.  Where banking was thin, the gains accrued overwhelmingly to those who already held land and capital.
+
+\subsection{The African Parallel: Colonial Railroads and Persistent Spatial Inequality}
+\label{sec:african-parallel}
+
+Is the American pattern a~peculiarity of American institutions, or does the same sorting mechanism operate wherever railroads were built?  R\'{e}mi Jedwab and Alexander Moradi have documented strikingly similar dynamics in colonial Africa, providing a natural experiment that strips away many of the confounding variables present in the American case.\footnote{R\'{e}mi Jedwab and Alexander Moradi, ``The Permanent Effects of Transportation Revolutions in Poor Countries: Evidence from Africa,'' \emph{Review of Economics and Statistics} 98, no.~2 (2016): 268--284.  See also Jedwab, Kerby, and Moradi, ``History, Path Dependence and Development: Evidence from Colonial Railways, Settlers and Cities in Kenya,'' \emph{The Economic Journal} (2017).}
+
+Colonial-era railroads in Africa were built not to serve existing population centers but to extract resources: minerals, cash crops, strategic military access.  In Ghana, railroads reduced transportation costs enough to make cocoa production for export profitable, and Ghana became the world's largest cocoa exporter by 1911.  Villages grew along railway lines to supply labor for cocoa cultivation, and trading cities emerged at railway stations to service those villages.
+
+The critical finding concerns what happened after independence.  European settlers left.  Asian traders departed.  The railroads themselves deteriorated and, in many cases, ceased to function.  Yet the cities that had grown up along colonial rail lines \emph{persisted}.  Railroad cities remained wealthier than non-railroad cities of comparable size decades after the railroads had stopped running.  Across thirty-nine sub-Saharan African countries, railroads built during the colonial period strongly predicted the current location of cities at the time of the study.
+
+Jedwab, Kerby, and Moradi tested four possible explanations for this persistence: institutional persistence (colonial-era governance structures surviving), technological change (roads replacing railroads along the same corridors), sunk investments (schools, hospitals, and other physical infrastructure surviving from the colonial period), and spatial coordination failures (the mere existence of a city at a given location serving to coordinate subsequent investment decisions).  Their conclusion was that while sunk investments contributed, the dominant mechanism was \emph{coordination}: once a city existed at a location, subsequent investors---governments, businesses, individuals---chose that location because others had already chosen it.  The city's existence became its own justification.
+
+\subsection{Sunk Costs, Coordination, and the Persistence of Spatial Equilibria}
+\label{sec:sunk-costs}
+
+Why does a~city persist after the reason for its existence vanishes?  The Jedwab--Moradi finding points to a~broader theoretical answer.  Spatial equilibria can be self-reinforcing even when the original cause of the equilibrium has disappeared---a~phenomenon formalized under the heading of \term{path dependence}.\footnote{Hoyt Bleakley and Jeffrey Lin, ``Portage and Path Dependence,'' \emph{Quarterly Journal of Economics} 127, no.~2 (2012): 587--644.  Jeffrey Lin and Ferdinand Rauch, ``What Future for History Dependence in Spatial Economics?'' Philadelphia Fed Working Paper WP 20-47.  Allen and Donaldson's (2020) formal quantification of multi-century persistence is discussed in \cref{sec:history-vs-geography}.}
+
+Two mechanisms are at work.  The first is \emph{sunk cost}: cities are expensive to build, and the fixed costs of existing infrastructure create increasing returns that favor established locations over greenfield alternatives.  The second, more subtle mechanism is \emph{coordination}: in a world with multiple potential city sites of comparable intrinsic quality, the historical accident of which site was developed first provides a focal point that coordinates all subsequent investment decisions.  Even if every building in a city were demolished, the roads, lot lines, utility connections, and---most importantly---the shared expectation that ``this is where the city is'' would tend to reconcentrate activity at the same location.
+
+Bleakley and Lin demonstrated this mechanism with portage sites---locations where goods had to be carried overland between navigable waterways.  These sites attracted cities in the eighteenth century because they were natural transshipment points.  Canals and railroads eliminated the need for portage in the nineteenth century, yet the portage cities persisted and, in many cases, grew.  The original geographic advantage had been rendered obsolete, but the city it had created continued to serve as a coordination device for subsequent investment.
+
+The implications for the railroad-grade thesis are profound.  The grade constraints of steam locomotion determined which towns received rail service in the 1850s and 1860s.  Rail service attracted population, institutions, and capital.  Those accumulated investments then persisted---not primarily because they were physically immovable (though they were) but because they coordinated expectations about where \emph{future} investment should go.  The grade's influence on American urban geography is not a historical curiosity; it is a living force, operating through the coordination mechanism even where the original rail lines have been abandoned and the steam locomotives scrapped.
+
+\subsection{The Compounding Logic}
+\label{sec:compounding}
+
+The feedback loops described in this section---from rail access to land values, from land values to institutional investment, from institutional investment to population growth, from population growth to further investment---constitute an \emph{accumulation engine}.  Each cycle of the engine amplified the initial advantage conferred by rail access, converting a topographic accident into a permanent structural feature of the economic landscape.
+
+Consider the sequence concretely.  A town receives a railroad depot because it sits on flat terrain with a favorable grade.  The depot attracts a grain elevator, a general store, and a bank.  The bank extends credit to local farmers, enabling them to expand production.  Expanded production justifies a larger depot, which attracts a second bank and a small hospital.  The hospital attracts a doctor, whose children need a school.  The school attracts a teacher, who patronizes the general store.  Within a generation, the town has a tax base sufficient to support public infrastructure---paved roads, a water system, a courthouse.  The courthouse makes the town a county seat, which attracts lawyers, a newspaper, and eventually a college.
+
+\Cref{fig:accumulation-engine} illustrates this self-reinforcing cycle.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.8cm,
+    stage/.style={
+      rectangle, rounded corners=4pt,
+      draw=knuthblue, fill=knuthblue!8,
+      minimum width=2.4cm, minimum height=0.9cm,
+      text centered, font=\footnotesize, text width=2.3cm
+    },
+    arr/.style={-Stealth, thick, knuthblue!70},
+    >=Stealth
+  ]
+    % Place nodes in a circle
+    \def\R{3.4}
+    \node[stage] (depot) at (90:\R) {Railroad\\depot};
+    \node[stage] (grain) at (45:\R) {Grain elevator\\General store};
+    \node[stage] (bank) at (0:\R) {Bank};
+    \node[stage] (hosp) at (-45:\R) {Hospital\\School};
+    \node[stage] (families) at (-90:\R) {More\\families};
+    \node[stage] (tax) at (-135:\R) {Larger\\tax base};
+    \node[stage] (infra) at (180:\R) {Public\\infrastructure};
+    \node[stage] (seat) at (135:\R) {County seat\\More investment};
+    % Arrows
+    \draw[arr] (depot) -- (grain);
+    \draw[arr] (grain) -- (bank);
+    \draw[arr] (bank) -- (hosp);
+    \draw[arr] (hosp) -- (families);
+    \draw[arr] (families) -- (tax);
+    \draw[arr] (tax) -- (infra);
+    \draw[arr] (infra) -- (seat);
+    \draw[arr] (seat) -- (depot);
+    % Center label
+    \node[font=\small\bfseries, knuthorange, text width=2.5cm, align=center] at (0,0)
+      {Accumulation\\Engine};
+    % Circular arrow in center to emphasize feedback
+    \draw[knuthorange, thick, ->] (0.7, 0.5) arc[start angle=30, end angle=320, radius=0.8];
+  \end{tikzpicture}
+  \caption{The accumulation engine.  Each round of institutional investment---depot
+  to grain elevator to bank to hospital---raises the cost of departure for every
+  participant, converting a~one-time rail connection into a~self-reinforcing
+  structural advantage that outlasts the railroad itself.}
+  \label{fig:accumulation-engine}
+\end{figure}
+
+Each step in this sequence raises the cost of relocation for every participant and lowers the cost of staying.  The farmer who took a loan from the local bank cannot easily move his mortgaged land.  The doctor who built a practice cannot easily rebuild it elsewhere.  The college that erected buildings and hired faculty cannot easily relocate (though, as Independence, Texas, learned to its cost, a university without a railroad connection may have no choice).
+
+The compounding nature of this process explains why the spatial patterns established in the railroad era proved so resistant to subsequent technological change.  The automobile, the truck, and the interstate highway system all reduced the relative advantage of rail-connected locations.  But they did not eliminate the accumulated institutional capital---the banks, hospitals, colleges, courthouses, and social networks---that rail access set in motion.  Worse, as the next section shows, the highways largely traced the same corridors the railroads had carved, reinforcing the winners and compounding the losses of the losers all over again.

@@ -1,0 +1,217 @@
+\documentclass[11pt, letterpaper]{article}
+
+% ── Geometry ──────────────────────────────────────────────────────────────────
+\usepackage[
+  left=1.2in,
+  right=1.2in,
+  top=1.4in,
+  bottom=1.4in,
+  marginparwidth=0pt,
+  marginparsep=0pt
+]{geometry}
+
+% ── Core packages ─────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xfrac}
+\usepackage{amsmath, amssymb}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+% ── Code listings ─────────────────────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  linewidth=\textwidth,
+  frame=single,
+  framesep=3pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  backgroundcolor=\color{gray!5},
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red!60!black},
+  showstringspaces=false,
+  tabsize=2
+}
+
+% ── TikZ ──────────────────────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  shapes.multipart,
+  calc,
+  fit,
+  backgrounds,
+  decorations.pathreplacing,
+  patterns
+}
+
+% ── Colors (consistent palette) ──────────────────────────────────────────────
+\definecolor{knuthblue}{HTML}{2B4C7E}
+\definecolor{knuthred}{HTML}{C0392B}
+\definecolor{knuthgreen}{HTML}{27AE60}
+\definecolor{knuthgray}{HTML}{7F8C8D}
+\definecolor{knuthorange}{HTML}{E67E22}
+
+% ── Epigraphs ─────────────────────────────────────────────────────────────────
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.7\textwidth}
+\setlength{\epigraphrule}{0pt}
+
+% ── Section styling ───────────────────────────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}
+  {\Large\bfseries\color{knuthblue}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\large\bfseries\color{knuthblue!80}}
+  {\thesubsection}{1em}{}
+
+% ── Hyperref config ───────────────────────────────────────────────────────────
+\hypersetup{
+  colorlinks=true,
+  linkcolor=knuthblue,
+  citecolor=knuthgreen,
+  urlcolor=knuthred,
+  pdfstartview=FitH
+}
+
+% ── Custom commands ───────────────────────────────────────────────────────────
+\newcommand{\term}[1]{\emph{#1}}           % First introduction of a term
+\newcommand{\aside}[1]{\footnote{#1}}      % Margin notes → footnotes always
+\newcommand{\keypoint}[1]{%
+  \begin{center}
+    \fbox{\parbox{0.85\textwidth}{\textbf{Key point:} #1}}
+  \end{center}
+}
+
+% ── Document ──────────────────────────────────────────────────────────────────
+\title{\textbf{The Grade: How a One-Percent Railroad Incline Sorted American Cities}}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+\newpage
+\tableofcontents
+\newpage
+
+% ── Introduction ──────────────────────────────────────────────────────────────
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+Every city has a story, but the stories of American cities share a hidden grammar written in
+steel, friction, and slope. Before the first investor was wooed or the first surveyor sent into
+the field, the physics of locomotive adhesion had already drafted a shortlist of which places
+could become cities and which would remain crossroads hamlets. That shortlist was drawn by the
+\emph{ruling grade}---the steepest sustained incline a locomotive could surmount while hauling
+a paying load---and it imposed a topographic filter on American settlement so powerful that its
+outlines remain visible in census tables, distress indices, and median household incomes today.
+
+The argument of this report is simple but far-reaching: the coefficient of friction between a
+steel wheel and a steel rail, together with the twenty-pounds-per-ton penalty that every one
+percent of ascending grade extracted from a locomotive's hauling capacity, constituted a
+physical sorting mechanism. Towns on gentle terrain received rail connections and the capital,
+institutions, and population growth that followed. Towns on steep terrain were bypassed,
+drained by their connected neighbors, and left to fade. When the interstate highway system
+arrived a century later, it traced the same corridors the railroads had carved---reinforcing the
+winners and compounding the losses of the losers. The zip code, that modest administrative
+artifact, has become a fossil record of these nineteenth-century engineering decisions: its
+income data, vacancy rates, and poverty figures still bear the imprint of grades that no living
+person has watched a steam locomotive climb. Understanding why requires starting at the contact
+patch---the fingernail-sized ellipse where wheel meets rail---and following the consequences
+outward across two centuries of American geography.
+
+% ── Chapters 1–3: Physics and the Allegheny Problem ──────────────────────────
+
+\input{chapter-physics-alleghenies-altoona}
+
+% Transition: from the founding of Altoona to the broader pattern of winners and losers
+\medskip\noindent
+The Pennsylvania Railroad's creation of Altoona from a bare cornfield demonstrated that the
+grade constraint could conjure cities as well as doom them. The next question is how systematically
+that conjuring and that doom played out across the rest of the continent.
+\medskip
+
+% ── Chapters 4–5: Winners, Losers, and Capital ───────────────────────────────
+
+\input{chapter-winners-losers-capital}
+
+% Transition: from the accumulation engine to the highway era
+\medskip\noindent
+The feedback loops that converted a nineteenth-century rail connection into twentieth-century
+institutional capital did not end with the steam locomotive. A new technology arrived that
+promised to rewrite the map---and instead largely traced it again.
+\medskip
+
+% ── Chapters 6–8: Highways, Persistence, and Limits ─────────────────────────
+
+\input{chapter-highways-persistence-limits}
+
+% ── Conclusion ────────────────────────────────────────────────────────────────
+\section*{Conclusion: The Lingering Grade}
+\addcontentsline{toc}{section}{Conclusion}
+
+The story told in this report begins with a dimensionless number---the coefficient of friction
+between a steel wheel and a steel rail---and ends with the zip-code income maps of the
+twenty-first century. The path between them passes through mountain passes, company towns,
+legislative chambers, highway hearings, and the shuttered storefronts of places that the grade
+and the highway jointly left behind.
+
+The central finding is that the physical constraint of locomotive adhesion functioned as a
+\emph{durable sorting mechanism}. The twenty-pounds-per-ton penalty for each one percent of
+grade meant that towns on flat terrain could be served cheaply while towns on steep terrain
+could not. That differential cost became differential investment, differential population
+growth, and differential institutional development. By the time the steam locomotive was
+replaced by the diesel engine, and the diesel age by the interstate highway, the sorting had
+already compounded through multiple cycles of the accumulation engine: rail access to land
+values, land values to banking, banking to manufacturing, manufacturing to a tax base,
+and a tax base to the schools, hospitals, and universities that attracted the next generation
+of workers and firms.
+
+Three mechanisms sustained this pattern across technological transitions. First, \emph{sunk
+costs}: the physical infrastructure of rail-connected cities---streets, sewers, buildings,
+and utilities---was expensive to build and nearly impossible to replicate elsewhere. Second,
+\emph{coordination}: once a city existed at a given location, every subsequent investor,
+employer, and household found it rational to choose that location precisely because others
+had already chosen it, regardless of whether the original geographic advantage remained
+operative. Third, \emph{political reinforcement}: highways, federal programs, and defense
+contracts disproportionately flowed toward places that already had the institutional capacity
+to absorb and deploy them---capacity that the railroad had built.
+
+These mechanisms do not constitute an iron law. Denver and Salt Lake City overcame hostile
+topography through mineral wealth and massive capital mobilization. Sun Belt cities escaped
+the railroad's shadow through air conditioning, military spending, and the automobile.
+Silicon Valley escaped it through the university and the microchip. The grade is a lens, not
+a sentence. Where extraordinary economic prizes awaited, capital found ways around the
+steepest mountains.
+
+But extraordinary prizes are rare. For the majority of American places, the default ruled:
+the grade sorted, the accumulation engine compounded, the highway reinforced, and the
+twenty-first century inherited the result. The deindustrialized Midwest, the bypassed rural
+counties, the distressed zip codes catalogued by the Economic Innovation Group---these are not
+random misfortunes. They are the downstream consequences of physical decisions made by
+locomotive engineers in the 1840s and 1850s, decisions that specified where track could run
+cheaply enough to justify the investment, and where it could not.
+
+The friction between a steel wheel and a steel rail was the original constraint. Everything
+else---the boom towns and the ghost towns, the Horseshoe Curves and the bypassed Helenases,
+the Chicagos and the Cumberlands---followed from that contact patch. The grade did not build
+America alone. But it wrote the rules by which America's geography was sorted, and those rules
+have proven more durable than almost anyone who lived by them could have imagined.
+
+\end{document}

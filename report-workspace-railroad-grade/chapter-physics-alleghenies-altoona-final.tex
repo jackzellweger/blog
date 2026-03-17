@@ -1,0 +1,892 @@
+%% Chapter fragments: Sections 1-3
+%% No preamble or \begin{document}—only \section{} and \subsection{} content.
+
+\section{The Coefficient That Built America}
+\label{sec:coefficient}
+
+\epigraph{``I~have been unable to find any person who can tell me the exact amount of friction on~a~railroad.''}{William Norris, testimony before the British Parliament, 1839}
+
+Why did Chicago become a~metropolis while towns thirty miles away vanished from the map?
+Why did Pittsburgh eclipse Wheeling, though both sat on the same river with the same coal
+beneath their feet? The answer, in every case, passes through a~single physical fact: the
+friction between a~steel wheel and a~steel rail. That friction, measured by a~dimensionless
+coefficient hovering around 0.25, determined how much tonnage a~locomotive could haul up
+a~given slope---and the slope of the land, in turn, determined which places could be
+reached cheaply enough to justify a~railroad. The physics of \emph{adhesion}---the grip
+of a~locomotive's drive wheels on the rail---wrote the rules before the first survey stake
+was driven or the first bond floated. Every route, every city, every fortune that the
+railroad age produced was governed by that coefficient and the grade of the land.
+
+\subsection{The Friction That Moves the World}
+\label{sec:friction}
+
+How little force does it take to move a~loaded freight car? On straight, level track, only
+about 2~to~5 pounds per ton of train weight---a~ratio so favorable that a~single horse
+could haul more on rails than a~team of eight on the finest macadam road.\footnote{At very low yard speeds,
+resistance may be as low as 2--3~lbs/ton; at mainline speeds it rises toward 5~lbs/ton due to
+aerodynamic drag, bearing friction, and rail deflection. The \emph{Davis equation},
+$R = A + BV + CV^2$, captures these speed-dependent terms, where $A$ is roughly
+1.3--3~lbs/ton, $B$ approximately 0.03--0.06~lbs/ton per mph, and $C$ around 0.0005--0.0013~lbs/ton
+per mph$^2$.}
+
+But the bargain has a~treacherous corollary. The same smoothness that minimizes rolling
+resistance also minimizes the \emph{traction} available to start and accelerate the train,
+and---crucially---to haul it uphill.
+
+The coefficient of friction between steel wheel and steel rail, denoted~$\mu$, is the
+ratio of the maximum horizontal force the wheel can exert before slipping to the vertical load
+pressing wheel against rail. Under ideal dry conditions, laboratory measurements show~$\mu$ in the range of 0.55--0.70 for virgin steel on virgin steel, and practical dry-rail values typically range from
+0.35 to~0.50.\footnote{British Rail tribometer data recorded adhesion varying ``between 0.04 and
+0.55 with the average being approximately 0.3.'' Field measurements by White et~al.\ (2024)
+using push tribometers confirmed dry values near 0.50.} But railroads do not operate in
+laboratories. Rain, frost, morning dew, fallen leaves, and traces of oil contaminate the rail
+surface. Under wet conditions, $\mu$~drops to roughly 0.25--0.30; with oil or leaf mulch, it
+can plunge to 0.05--0.10. For safety and scheduling reliability, railroad engineers have
+historically assumed a~working adhesion coefficient of approximately 0.20--0.25, and most steam
+locomotives were designed so that their \emph{tractive effort} did not exceed 20\% of their
+adhesive weight---ensuring that the wheels would not slip if the available $\mu$~exceeded~0.20.
+
+The physical reason for these modest numbers lies in the astonishingly small
+\emph{contact patch} between wheel and rail. A railroad wheel is a convex steel surface rolling on a convex steel
+rail head. Hertzian contact theory predicts that the resulting contact area is a tiny ellipse,
+roughly the size of a human fingernail---approximately 1~cm$^2$ per wheel under typical
+loads.\footnote{Some modern measurements, particularly under heavier axle loads, report contact
+patches closer to 2.5~cm$^2$ (about the size of a US dime). The variation depends on wheel
+profile, rail profile, and axle load.} Through this minuscule patch, all of the locomotive's
+weight is transmitted to the rail, and all of the traction force must be generated. The contact
+pressures are enormous---often exceeding 1,000~MPa---and even microscopic surface films of
+water or organic matter can dramatically alter the friction behavior.
+
+\subsection{Twenty Pounds per Ton: The Tyranny of Grade}
+\label{sec:grade-resistance}
+
+Tilt the track upward, and the bargain turns brutal. \emph{Grade resistance}---the additional
+force required to haul a~train uphill---follows a~simple, unforgiving formula: for each 1\%
+of ascending grade, an additional 20~pounds per ton of train weight must be
+overcome.\footnote{This follows directly from trigonometry: a~1\% grade means 1~foot of rise
+per 100~feet of run; the gravitational component along the track is
+$\sin(\theta) \approx \tan(\theta) = 0.01$, and $0.01 \times 2{,}000$~lbs/ton $= 20$~lbs/ton.}
+
+Consider the arithmetic concretely. On level track, a~locomotive overcomes only about
+5~lbs/ton of rolling resistance. On a~mere 0.25\% grade---a rise of one foot in four hundred,
+barely perceptible to the eye---grade resistance adds another 5~lbs/ton, doubling the total.
+A~locomotive that hauls 100~cars on level track hauls only~50 on that gentle slope. At~1\%,
+the additional 20~lbs/ton makes the total roughly five times the level-track value; the same
+locomotive manages perhaps 20~cars. At~2\%, the arithmetic is devastating: 40~lbs/ton of grade
+resistance alone, plus rolling resistance, slashes tonnage capacity to a~fraction of the
+level-track rating.
+
+These relationships are illustrated in \cref{fig:grade-resistance}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth]
+    % --- Inclined track surface ---
+    \def\gradeangle{12} % exaggerated for visibility
+    \def\tracklength{8}
+    \begin{scope}[rotate=\gradeangle]
+      % Track surface
+      \fill[knuthgray!15] (0,-0.15) rectangle (\tracklength,0);
+      \draw[thick, knuthgray!70] (0,0) -- (\tracklength,0);
+      % Rail lines
+      \draw[thick, knuthblue!60] (0,0.02) -- (\tracklength,0.02);
+      \draw[thick, knuthblue!60] (0,-0.02) -- (\tracklength,-0.02);
+      % Ties
+      \foreach \x in {0.3,0.7,...,7.8} {
+        \draw[knuthgray!50, line width=1.2pt] (\x,-0.12) -- (\x,0.12);
+      }
+      % --- Locomotive (simplified box) ---
+      \def\locoX{4}
+      \def\locoW{2.0}
+      \def\locoH{0.9}
+      \fill[knuthblue!20, draw=knuthblue, thick, rounded corners=2pt]
+        (\locoX,0.15) rectangle (\locoX+\locoW, 0.15+\locoH);
+      % Cab
+      \fill[knuthblue!30, draw=knuthblue, thick, rounded corners=1pt]
+        (\locoX+1.4,0.15+\locoH) rectangle (\locoX+\locoW, 0.15+\locoH+0.45);
+      % Smokestack
+      \fill[knuthgray!60] (\locoX+0.25, 0.15+\locoH) rectangle (\locoX+0.45, 0.15+\locoH+0.35);
+      % Wheels
+      \foreach \wx in {0.4, 1.0, 1.6} {
+        \fill[knuthgray!80] (\locoX+\wx, 0.15) circle (0.13);
+        \fill[white] (\locoX+\wx, 0.15) circle (0.05);
+      }
+      % --- Force vectors ---
+      % Center of mass
+      \coordinate (cm) at (\locoX+1.0, 0.15+0.55);
+      % Weight (mg) -- straight down in rotated frame means we un-rotate
+    \end{scope}
+    % Recompute center of mass in global coordinates
+    \pgfmathsetmacro{\cmXlocal}{5.0}
+    \pgfmathsetmacro{\cmYlocal}{0.70}
+    \pgfmathsetmacro{\cmX}{\cmXlocal*cos(\gradeangle) - \cmYlocal*sin(\gradeangle)}
+    \pgfmathsetmacro{\cmY}{\cmXlocal*sin(\gradeangle) + \cmYlocal*cos(\gradeangle)}
+    \coordinate (CM) at (\cmX, \cmY);
+    % Weight vector (straight down)
+    \draw[-Stealth, line width=1.8pt, knuthred]
+      (CM) -- ++(0, -1.8) node[right, font=\small\bfseries] {$mg$};
+    % Normal force (perpendicular to track, i.e. rotated 90+grade from horizontal)
+    \pgfmathsetmacro{\nx}{-sin(\gradeangle)}
+    \pgfmathsetmacro{\ny}{cos(\gradeangle)}
+    \draw[-Stealth, line width=1.8pt, knuthgreen]
+      (CM) -- ++(\nx*1.4, \ny*1.4)
+      node[above left, font=\small\bfseries] {$N$};
+    % Grade resistance (parallel to track, pointing downhill)
+    \pgfmathsetmacro{\gx}{-cos(\gradeangle)}
+    \pgfmathsetmacro{\gy}{-sin(\gradeangle)}
+    \draw[-Stealth, line width=1.8pt, knuthorange]
+      (CM) -- ++(\gx*1.6, \gy*1.6)
+      node[below left, font=\small\bfseries, text width=2cm, align=center]
+      {$mg\sin\theta$\\(grade resistance)};
+    % Rolling resistance (small, parallel to track, pointing downhill)
+    \pgfmathsetmacro{\rx}{-cos(\gradeangle)}
+    \pgfmathsetmacro{\ry}{-sin(\gradeangle)}
+    \coordinate (wheelbase) at ({\cmX + 0.3*cos(\gradeangle)}, {\cmY - 0.55 + 0.3*sin(\gradeangle)});
+    % Angle annotation
+    \draw[dashed, knuthgray] (0,0) -- (3.5,0);
+    \draw[thick, knuthblue, ->] (2.5,0) arc[start angle=0, end angle=\gradeangle, radius=2.5]
+      node[midway, right, font=\small] {$\theta$};
+    % Annotation box
+    \node[draw=knuthorange, fill=knuthorange!8, rounded corners=3pt,
+          font=\small, text width=5.5cm, align=left]
+      at (9.5, 1.2)
+      {\textbf{Grade resistance rule:}\\[2pt]
+       Each 1\% grade adds\\
+       \textbf{20\,lbs/ton} of resistance.\\[3pt]
+       Level track: ${\sim}5$\,lbs/ton\\
+       0.25\% grade: ${\sim}10$\,lbs/ton\\
+       1\% grade: ${\sim}25$\,lbs/ton\\
+       2\% grade: ${\sim}45$\,lbs/ton};
+  \end{tikzpicture}
+  \caption{Force diagram for a locomotive on an inclined track.  The weight
+  $mg$ resolves into a normal component $N = mg\cos\theta$ perpendicular to
+  the rail and a grade-resistance component $mg\sin\theta$ parallel to it.
+  At a 1\% grade ($\theta \approx 0.57°$), the grade-resistance component
+  equals 20\,lbs per ton of train weight---quadrupling the level-track rolling
+  resistance of roughly 5\,lbs/ton.}
+  \label{fig:grade-resistance}
+\end{figure}
+
+These numbers created an ironclad economic logic. Every additional tenth of~a~percent of grade
+meant fewer tons per train, which meant more trains, more locomotives, more crews, more fuel,
+and higher cost per ton-mile. Railroad builders spent millions of dollars and years of
+construction time to shave fractions of~a~percent off a~ruling grade, because the savings
+over decades of operation dwarfed even the most extravagant construction budget. The question
+was never whether grade mattered, but how steep a~grade the railroad could afford.
+
+\subsection{The Ruling Grade: A Chain's Weakest Link}
+\label{sec:ruling-grade}
+
+How steep is too steep? The answer depends not on the average grade of a~rail line, nor on
+the most common grade, but on the single worst segment. The concept of the \emph{ruling grade}
+formalizes this insight. As William~H.~Hay defined it in \emph{Railway Engineering} (1953),
+``The ruling grade may be defined as the maximum gradient over which a~tonnage train can be
+hauled with one locomotive.'' Like the weakest link in a~chain, the ruling grade determines the
+capacity of the entire line. Even if 99\%~of~a~route traverses flat prairie, a~single mile
+of~2\% grade at a~mountain crossing forces the railroad to use a~locomotive powerful
+enough---and expensive enough---to surmount that grade, or to limit train tonnage for the
+entire run, or to station expensive helper engines at the foot of the climb.
+
+A vivid example comes from the Southern Pacific across Nevada and Utah. In the steam era, the
+531~miles from Sparks to Ogden presented nothing steeper than 0.43\%---except for a few miles
+of 1.4\% east of Wells. Trains would leave Sparks with enough engine for the 0.43\% grade and
+pick up helpers at Wells; the operational ruling grade was thus 0.43\%. When the railroad later
+eliminated the Wells helper base, every train had to leave Sparks with power for the 1.4\% grade,
+increasing locomotive costs for the entire 531-mile run. The ruling grade, in short, ruled not
+just the mountain but the economics of the whole division.
+
+Curve resistance compounds the problem further. For each degree of curvature (defined as the
+angle subtended by a 100-foot chord), an additional 0.8~lbs/ton of resistance is added. Mountain
+railroads, which combine steep grades with tight curves, therefore ``compensate'' their grades:
+the actual gradient is reduced by approximately 0.04\% per degree of curvature, so that the
+total resistance from grade plus curvature remains constant throughout the climb.
+
+\subsection{Early Doubts: Would Smooth Wheels Grip at All?}
+\label{sec:early-doubts}
+
+Before these economic calculations could matter, a~more fundamental question had to be answered:
+could smooth iron wheels on smooth iron rails generate \emph{any} useful traction? As~a
+contemporary source later recalled, ``An erroneous idea was for many years generally
+entertained, that the adhesion of plain wheels was insufficient for any practical purpose,
+and consequently much ingenuity was expended in contrivances for securing progressive motion
+by other means.''
+
+Richard Trevithick had demonstrated in 1804 that a steam locomotive could haul ten tons of iron
+and seventy men along the Merthyr Tramroad in Wales using only the friction of smooth wheels on
+iron plate rails. But Trevithick's locomotive, at several tons, was far too heavy for the
+brittle cast-iron plateway and left a trail of broken rails. This seemed to confirm the skeptics'
+fears: a locomotive heavy enough to grip would destroy the track, and one light enough to spare
+the track would slip uselessly.
+
+The most extravagant response to these doubts came from William Brunton, an engineer at the
+Butterley Iron Works in Derbyshire. In 1813, Brunton patented (Patent No.~3700, 22~May~1813) a
+\emph{Mechanical Traveller}---a steam locomotive fitted with a pair of jointed mechanical legs
+ending in broad, horseshoe-like feet. The legs, actuated by the engine's pistons, were meant to
+push against the ground behind the locomotive, ``resembling a man pushing a weight forward,'' as
+Brunton described it. He was convinced that iron wheels could not generate sufficient traction on
+the 1-in-50 gradient at the Crich limestone quarry. The prototype cost \pounds240 and hauled
+limestone blocks at about 3~mph for two years. A second, larger machine with a 9-foot boiler
+(versus the original 5-foot) was built for the Newbottle Colliery in County Durham, where it
+hauled loads up a 1-in-36 gradient at 3~mph. On 31~July~1815, during a demonstration of this
+second machine, the boiler exploded, killing thirteen spectators---a catastrophe that ended the
+walking-engine experiment and cast a pall over locomotive development generally.
+
+Other engineers tried different approaches. In 1811--1812, John Blenkinsop designed a
+\emph{rack-and-pinion} railway for the Middleton Colliery near Leeds, convinced that a
+locomotive light enough to run under its own power would be too light for adhesion. His cogged
+drive wheels meshed with toothed rails, eliminating any possibility of slippage---but at great
+cost and mechanical complexity. It was William Hedley's \emph{Puffing Billy} of 1813 that began
+to settle the question: by distributing its weight across multiple wheels (eventually eight),
+Hedley showed that smooth wheels \emph{could} generate adequate traction on smooth rails,
+provided enough weight rested on the driving wheels.
+
+Yet doubts persisted for another fifteen years. When the Liverpool and Manchester Railway was
+being planned in the late 1820s, its directors were not certain that locomotives could maintain
+a regular service over the 35-mile distance, and the famous Rainhill Trials of October 1829
+were organized partly to resolve the question. Stephenson's \emph{Rocket}, which won the
+trials, weighed about 4.3~tons and could reach 29~mph---but it was still a diminutive machine
+by later standards.
+
+\subsection{Tom Thumb and the American Debut}
+\label{sec:tom-thumb}
+
+The American chapter of this story began with an even smaller machine. In 1829--1830, Peter
+Cooper, a New York industrialist with real-estate interests along the Baltimore \& Ohio Railroad's
+route, designed and built a tiny locomotive from spare parts---including, reportedly, a musket
+barrel for a boiler tube. Named the \emph{Tom Thumb} for its diminutive size, it weighed less
+than one ton, had a single cylinder of 3\sfrac{1}{4}~inches diameter with a 14\sfrac{1}{2}-inch
+stroke, and rode on wheels just 2\sfrac{1}{2}~feet in diameter.\footnote{Cooper built the Tom
+Thumb not as a revenue locomotive but as a proof of concept to convince the B\&O's directors
+that steam traction was feasible on their steep, winding grades west of Baltimore.}
+
+On August~28, 1830, Cooper's locomotive carried the B\&O's directors in a passenger car to
+Ellicott's Mills, traveling at the remarkable speed of 10--14~mph and hauling approximately
+4\sfrac{1}{2}~tons. According to legend---never fully substantiated through contemporary
+documentation---the Tom Thumb famously raced a horse-drawn car on the return trip and was winning
+handily until the blower belt slipped off its pulley, causing the engine to lose steam and fall
+behind the horse. Whether or not the race happened as folklore records it, the demonstration
+succeeded in its purpose: the B\&O committed to steam power.
+
+The Tom Thumb was never intended for revenue service and was salvaged for parts in 1834. But it
+established a critical principle for the American context: even a locomotive weighing less than a
+ton could generate enough adhesion to haul a useful load on the B\&O's winding, graded track
+west of Baltimore. The question was no longer \emph{whether} smooth wheels could grip, but
+\emph{how much} they could haul up \emph{how steep} a grade.
+
+\subsection{Norris and the Proof of Adhesion Climbing}
+\label{sec:norris}
+
+The definitive answer came from Philadelphia. The Norris Locomotive Works, founded by William
+Norris in 1832, produced nearly a thousand locomotives over the next three decades and became the
+first major American exporter of railroad technology. On July~10, 1836, Norris ran a~test that
+resonated across the Atlantic. His 4-2-0 locomotive \emph{George Washington}, weighing
+14,400~pounds, hauled a load of 19,200~pounds---including twenty-four people riding on the tender
+and a freight car---up the Belmont Inclined Plane of the Philadelphia and Columbia Railroad at
+15~mph. This was, by credible accounts, the first time a steam locomotive had ascended a
+significant grade purely by adhesion, without rack gears, cables, or mechanical legs.
+
+The key to the Norris 4-2-0's hill-climbing ability was its weight distribution. By placing the
+single driving axle in front of the firebox, the weight of the firebox and crew was cantilevered
+behind the driving axle, pressing more weight onto the drivers without adding a second coupled
+axle. The design was not without drawbacks---the short wheelbase reduced stability---but it
+proved that adhesion alone could conquer grades.
+
+The international impact was immediate. The Birmingham and Gloucester Railway in England needed
+locomotives to surmount the notorious Lickey Incline, and British manufacturers declined to
+supply them. The railway imported fifteen Norris 4-2-0 locomotives, each capable of hauling
+75~tons up the incline. The British promptly copied the design and set their own versions to work
+as banking engines. By 1840, thirty percent of Norris's production was bound for export---to
+England, France, the German states (Prussia, Austria, Saxony), Belgium, Italy, Canada, Cuba, and
+South America. Norris was the first American exporter of locomotives and, arguably, the first
+American exporter of large mechanical devices of any kind.
+
+The practical ceiling for adhesion locomotives in the 1830s and 1840s, however, remained at
+roughly 1--2\% grades for sustained mainline operation. Early engines had only one or two driving
+axles and limited adhesive weight; their working coefficient of adhesion was about 0.20--0.25;
+and the tractive effort they could produce was modest. Steeper grades required helper engines,
+lighter trains, or---as on the Allegheny Portage Railroad---stationary engines and inclined
+planes. The 1--2\% ceiling was not a theoretical limit but a practical one, set by the weight
+and power of the locomotives then available. It was this ceiling that would determine which
+routes through the Appalachian Mountains were feasible and, by extension, which cities would
+thrive.
+
+%% -----------------------------------------------------------------
+
+\section{Reading the Landscape---The Allegheny Problem}
+\label{sec:allegheny}
+
+\epigraph{``We have mountains to cross that have never yet been crossed by railroads; rivers to bridge that have never yet been bridged; a distance to overcome that has never yet been overcome.''}{Senator Thomas Hart Benton, 1849}
+
+The physics of adhesion set the rules. The geology of the Appalachian Mountains set the
+exam. Between the coastal cities of the Eastern Seaboard and the vast interior of the
+Ohio and Mississippi valleys stood a~barrier that had shaped American history since the colonial
+era: the \emph{Allegheny Front}, a~southeast-facing escarpment roughly 174~miles long, with
+elevation changes of up to 2,000~feet---``the most significant barrier to western movement
+in the country east of the Rocky Mountains,'' as geographers have called it. Whichever city
+could punch a~rail line through it first, and at the lowest grade, would capture the trade
+of the American interior.
+
+\subsection{The Great Barrier}
+\label{sec:great-barrier}
+
+Where, exactly, could a~railroad cross? The Allegheny Front is not a~single cliff but
+a~continuous steep slope rising from valley floors at 1,500--2,000~feet to ridgeline
+elevations exceeding 4,000~feet. It marks the boundary between the Ridge-and-Valley
+Appalachians to the east---long parallel ridges of folded sedimentary rock---and the
+Allegheny Plateau to the west, a~dissected tableland cut by deep river gorges.
+The Front closely follows the Eastern Continental Divide, separating waters flowing
+to the Chesapeake and the Atlantic from those draining to the Ohio and the Gulf.
+
+For overland travelers, there were precious few ways through this wall. Historians identify only
+five practical east-west routes through the broader Appalachian system: around the southern end
+through the Georgia Piedmont; through the Cumberland Gap in Kentucky; through the Cumberland
+Narrows in western Maryland; through the scattered wind and water gaps of the Allegheny Front
+in central Pennsylvania; and up the Hudson River and across upstate New York via the Mohawk
+Valley---the so-called ``water-level route'' that gave the Erie Canal its decisive advantage.
+Of these, only the last avoided significant elevation gain entirely. Every other route required
+climbing over or tunneling through the Front, and the grade of that climb would determine the
+economic viability of any railroad that attempted it.
+
+\subsection{Baltimore's Gamble: The B\&O Railroad}
+\label{sec:bo-founding}
+
+In 1825, the Erie Canal opened, and Baltimore's merchants watched their western trade begin
+to evaporate. The canal created an all-water route between the Hudson River at Albany and
+Lake Erie at Buffalo; the effect on New York City's commerce was, for every competing port,
+catastrophic. Freight costs from the
+Midwest plummeted along the canal route, and New York was rapidly consolidating its position as
+the nation's undisputed commercial capital. Baltimore's merchants watched their western trade---
+which had flowed along the National Road and down the Susquehanna River---begin to evaporate.
+The Chesapeake \& Ohio Canal, then being planned, might eventually reach the Ohio River, but
+canals were slow, froze in winter, and could not cross the Allegheny Front without an elaborate
+system of locks and inclined planes.
+
+On February~12, 1827, approximately twenty-five of Baltimore's leading merchants and bankers
+gathered to consider, as the meeting's minutes recorded, ``the best means of restoring that
+portion of the Western trade which has recently been diverted from it.'' Two of the organizers,
+Philip~E.~Thomas and George~Brown, had spent the previous year investigating railway enterprises
+in England, where the Stockton \& Darlington and other pioneer lines were demonstrating that
+steam-powered rail transport was commercially viable. Their conclusion was radical: Baltimore
+should build a railroad to the Ohio River.
+
+On February~28, 1827, the Baltimore \& Ohio Railroad received its charter from the Maryland
+legislature---the first United States railway chartered for the commercial transportation of
+both freight and passengers. A public stock offering raised \$3~million, with Maryland and the
+city of Baltimore purchasing significant blocks; contemporary accounts suggest that many thousands of individuals held B\&O
+stock, meaning that a substantial fraction of Maryland families had a financial stake in the
+enterprise. On July~4, 1828, the first stone was laid by Charles Carroll of Carrollton, the
+last surviving signer of the Declaration of Independence---a symbolic act that linked the new
+technology to the founding generation's vision of continental expansion.
+
+\subsection{Westward, Slowly: Baltimore to Cumberland}
+\label{sec:bo-westward}
+
+The B\&O's march westward was agonizingly slow. The first thirteen miles, from Baltimore to
+Ellicott's Mills (now Ellicott City), opened in 1830---the year of Peter Cooper's Tom~Thumb
+demonstration. By December~1, 1831, the line reached Frederick, Maryland. By April~1832, it had
+extended to Point of Rocks, where it encountered its first political obstacle: a dispute with the
+Chesapeake \& Ohio Canal over the right-of-way through the narrow Potomac River gorge. This
+conflict delayed construction for years.
+
+The railroad reached Sandy Hook, across the Potomac from Harpers Ferry, Virginia, by late 1834. A bridge to Harpers Ferry itself followed, opening the line into Virginia
+(now West Virginia) by 1839. From Harpers Ferry, the route continued up the Potomac valley:
+Martinsburg in May~1842, Hancock in June~1842, and finally Cumberland, Maryland, on
+November~5, 1842---notably beating the C\&O Canal, which would not reach Cumberland until 1850.
+
+Cumberland was a natural staging point. It sat at the eastern base of the Allegheny Front, at
+the head of the Potomac's navigable stretch, and at the eastern terminus of the National Road.
+For the B\&O, it represented fifteen years of construction and the expenditure of millions of
+dollars. But the real challenge---crossing the mountains to the Ohio River---still lay ahead.
+
+\subsection{The Political Gauntlet}
+\label{sec:political-gauntlet}
+
+The B\&O's route west of Cumberland was shaped as much by politics as by topography. The most
+direct path to the Ohio River would have run northwest through Pennsylvania to Pittsburgh. The
+Pennsylvania legislature had, in fact, granted the B\&O a charter in 1828 to build from Cumberland
+to Pittsburgh, but with a fifteen-year completion deadline that proved impossible to meet given
+the slow pace of construction east of Cumberland. When the B\&O sought a new Pennsylvania charter
+in 1846, the legislature granted it---but with a poison pill. The charter included a provision
+that the authorization would be voided if the newly chartered Pennsylvania Railroad managed to
+raise a specified amount of capital within one year. The PRR met the target, and on August~2,
+1847, the Governor of Pennsylvania signed a proclamation ending the B\&O's right to build to
+Pittsburgh. The Pennsylvania Railroad would brook no competition in its namesake state.
+
+Virginia presented its own complications. The B\&O's original 1827 Virginia charter had
+authorized construction to Parkersburg, at the mouth of the Little Kanawha River on the Ohio,
+but imposed a ten-year deadline. By 1837, the railroad had reached only Harpers Ferry. Richmond
+merchants, invested in the James River and Kanawha Canal, feared that a railroad to Parkersburg
+would divert western Virginia's trade to Baltimore rather than to the Virginia tidewater.
+Norfolk's boosters wanted any railroad to feed traffic to their own port. For years, the Virginia
+legislature denied the B\&O permission to extend westward on terms the railroad could accept.
+
+A deal was finally struck in March~1847: Virginia authorized the B\&O to build to an Ohio River
+terminal at or near Wheeling, with the understanding that permission for a Parkersburg branch
+would likely follow. But the political maneuvering had consumed four and a~half years after the
+railroad reached Cumberland, and the route that resulted---through the tortuous mountain terrain
+of what is now West Virginia---was far harder than a~direct line to Pittsburgh would
+have been.
+
+\subsection{Over the Mountains: The Four Great Grades}
+\label{sec:four-grades}
+
+Blocked from Pennsylvania and channeled through Virginia's mountain country, the B\&O confronted
+the full fury of the Allegheny Front. The engineering challenge was led by Benjamin~Henry~Latrobe~II,
+who became chief engineer in 1842 and would oversee the construction from Cumberland to the Ohio
+River. The difficulties of locating the railroad through the valleys of the Cheat and Tygart
+rivers west of Cumberland induced the Board of Directors to call upon two consulting engineers,
+Jonathan Knight and John Child, to assist Latrobe in the surveys.\footnote{Jonathan Knight
+(1787--1858) had served as the B\&O's first chief engineer from 1828 to 1842. A self-taught
+mathematician and Quaker, he had previously surveyed the National Road through Ohio, Indiana,
+and Illinois for the War Department. In 1828, the B\&O sent him to England along with Captain
+William Gibbs McNeill and Lieutenant George W.\ Whistler to ``minutely examine every railroad
+of note or consequence in the United Kingdom.''}
+
+The 200-mile segment from Cumberland to Wheeling, completed in late December 1852, required numerous tunnels and bridges. But its defining features were four brutal mountain grades
+between Keyser and Grafton, West Virginia: the \emph{17-Mile Grade}, the \emph{Cranberry Grade},
+the \emph{Cheat River Grade}, and the \emph{Newburg Grade}. All four exceeded 2\%, with
+daunting and twisting alignments that pushed the limits of 1850s locomotive technology.
+\Cref{fig:allegheny-profile} shows the elevation profile of this route.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[x=0.032cm, y=0.0028cm, >=Stealth]
+    % --- Axes ---
+    \draw[->, thick] (0,0) -- (385,0);
+    \node[below=18pt, font=\small] at (190,0) {Railroad miles from Baltimore};
+    \draw[->, thick] (0,0) -- (0,3200);
+    \node[rotate=90, font=\small, anchor=south] at (-60, 1600) {Elevation (ft)};
+    % Y-axis ticks
+    \foreach \y/\lab in {0/0, 500/500, 1000/1000, 1500/1500, 2000/2000, 2500/2500, 3000/3000} {
+      \draw (-4,\y) -- (0,\y) node[left, font=\tiny] {\lab};
+    }
+    % X-axis ticks (approximate milepoints)
+    \foreach \x/\lab in {0/0, 80/80, 160/160, 240/240, 320/320, 379/379} {
+      \draw (\x,-40) -- (\x,0);
+      \node[below, font=\tiny] at (\x,-50) {\lab};
+    }
+    % --- Elevation profile (simplified) ---
+    % Baltimore (0, ~0ft) -> Cumberland (178, ~627ft) -> summit area (~250, ~2600ft) -> Wheeling (379, ~650ft)
+    \draw[very thick, knuthblue, rounded corners=8pt]
+      (0, 20) -- (40, 80) -- (80, 200) -- (120, 350) -- (160, 500)
+      -- (178, 627)     % Cumberland
+      -- (200, 1200)    % climbing: 17-Mile Grade starts
+      -- (220, 1800)    % Cranberry Grade area
+      -- (235, 2600)    % Allegheny summit (near Terra Alta)
+      -- (250, 2400)    % Cheat River descent
+      -- (260, 1600)    % Cheat River valley
+      -- (275, 2300)    % Newburg Grade climb
+      -- (290, 2100)    % descent toward Grafton
+      -- (310, 1200)    % Grafton area
+      -- (340, 900)
+      -- (360, 750)
+      -- (379, 650);    % Wheeling
+    % --- City labels ---
+    \node[below, font=\small\bfseries, knuthblue] at (0, -100) {Baltimore};
+    \node[below, font=\small\bfseries, knuthblue] at (178, -100) {Cumberland};
+    \node[below, font=\small\bfseries, knuthblue] at (379, -100) {Wheeling};
+    % Dashed verticals for cities
+    \draw[dashed, knuthgray!50] (178, 0) -- (178, 627);
+    \draw[dashed, knuthgray!50] (379, 0) -- (379, 650);
+    % --- Grade annotations ---
+    % 17-Mile Grade
+    \draw[thick, knuthred, decorate, decoration={brace, amplitude=5pt, mirror}]
+      (190, 900) -- (210, 900)
+      node[midway, below=8pt, font=\tiny\bfseries, knuthred, text width=1.5cm, align=center]
+      {17-Mile\\Grade\\${\sim}2.2\%$};
+    % Cranberry Grade
+    \draw[thick, knuthred, decorate, decoration={brace, amplitude=5pt}]
+      (215, 2750) -- (240, 2750)
+      node[midway, above=8pt, font=\tiny\bfseries, knuthred, text width=1.8cm, align=center]
+      {Cranberry\\Grade\\$2.84\%$};
+    % Cheat River Grade
+    \draw[thick, knuthorange, decorate, decoration={brace, amplitude=5pt, mirror}]
+      (248, 1400) -- (262, 1400)
+      node[midway, below=8pt, font=\tiny\bfseries, knuthorange, text width=1.8cm, align=center]
+      {Cheat River\\Grade\\${\sim}2.2\%$};
+    % Newburg Grade
+    \draw[thick, knuthorange, decorate, decoration={brace, amplitude=5pt}]
+      (268, 2500) -- (282, 2500)
+      node[midway, above=8pt, font=\tiny\bfseries, knuthorange, text width=1.5cm, align=center]
+      {Newburg\\Grade\\${\sim}2.0\%$};
+    % Summit label
+    \fill[knuthred] (235, 2600) circle (3pt);
+    \node[left, font=\tiny\bfseries, knuthred, text width=2.0cm, align=right] at (232, 2550) {Allegheny\\Summit\\${\sim}2{,}600$\,ft};
+  \end{tikzpicture}
+  \caption{Elevation profile of the B\&O from Baltimore to Wheeling
+  (379~miles).  The first 178~miles to Cumberland are comparatively gentle;
+  the next 100~miles cross four grades exceeding 2\%, culminating in
+  Cranberry Grade at 2.84\%---a~slope that still requires up to eight
+  diesel locomotives per heavy freight train.}
+  \label{fig:allegheny-profile}
+\end{figure}
+
+The most notorious was Cranberry Grade, a twelve-mile stretch between Terra Alta and Rowlesburg
+(M\&K Junction) with a ruling grade of 2.84\%---nearly 3\%. In the steam era, double-headed
+2-8-8-4 articulated locomotives pounded up the grade. In the diesel era, the B\&O required
+numerous locomotives cut into the train at various points. In the present day, under successor
+CSX Transportation, up to eight locomotives are still needed to move a heavy freight train over
+Cranberry Grade. It is a grade that has never been tamed, only endured.
+
+On December~24, 1852, the B\&O line was completed to Wheeling, 379 railroad miles from
+Baltimore.\footnote{Some sources give January~1, 1853, as the date service reached Wheeling;
+the discrepancy may reflect the difference between the completion of track and the commencement
+of formal service.} The B\&O became the first railroad to connect the Atlantic seaboard with the
+Ohio River---a monumental achievement that opened the American interior to Baltimore's merchants.
+But the victory was bittersweet. The grades west of Cumberland were punishing. Cranberry Grade
+alone, at 2.84\%, meant that a locomotive capable of hauling a hundred loaded cars on level track
+could manage only a fraction of that tonnage over the mountain. Every ton of freight crossing the
+Alleghenies on the B\&O cost more than it would have on a gentler route, and the railroad would
+spend the next century and a half trying to ameliorate the consequences.
+
+\subsection{The Standard Grade and Its Legacy}
+\label{sec:standard-grade}
+
+The B\&O's mountain grades had a lasting institutional consequence. The railroad's own engineers
+had determined that their locomotives ``would not make money or keep to schedule with typical
+tonnages unless they graded their tracks no more than'' approximately 2.2\%---a grade of
+116~feet per mile. When Congress later established standards for railroads eligible for federal
+subsidies and land grants, it adopted this B\&O benchmark as the \emph{Standard Grade}. The
+charters for the Union Pacific Railroad and the Canadian Pacific Railway both incorporated
+maximum grade requirements derived from the B\&O's Allegheny experience. A set of engineering
+decisions made in the mountains of western Virginia in the 1840s and 1850s thus became embedded
+in the legal framework governing transcontinental railroad construction---a striking example of
+how the physics of adhesion, filtered through the geology of one mountain range, shaped national
+policy.
+
+The B\&O later built a second, more favorable crossing of the Alleghenies---the Sand Patch
+Grade in Pennsylvania, completed as part of the Pittsburgh main line. With a ruling grade of
+1.2\% eastbound and 1.8\% westbound, Sand Patch offered significant advantages over the
+original Wheeling line, though it still required helper engines for heavy trains. The climb from
+Cumberland at 627~feet elevation to the Sand Patch summit at 2,258~feet, including the
+4,475-foot Sand Patch Tunnel, remained one of the most demanding segments of mainline railroad
+in the eastern United States.
+
+%% -----------------------------------------------------------------
+
+\section{The Horseshoe and the Company Town}
+\label{sec:horseshoe}
+
+\epigraph{``We do not ride on the railroad; it rides upon us.''}{Henry David Thoreau, \emph{Walden}, 1854}
+
+While the B\&O was battling through the gorges of western Virginia, a~rival enterprise was
+preparing a~more elegant assault on the Allegheny Front---one that would create a~city from
+nothing. The Pennsylvania Railroad, born of Philadelphia's commercial anxiety, would solve
+the mountain problem with a~single audacious curve and, in doing so, give rise to Altoona:
+a~metropolis that existed for no reason other than the physics of railroad grades.
+
+\subsection{Philadelphia's Answer: The Pennsylvania Railroad}
+\label{sec:prr-founding}
+
+By the mid-1840s, Philadelphia's merchants were in a state of barely contained panic. New York
+had its Erie Canal. Baltimore had the B\&O, already more than a hundred miles west of the
+Chesapeake. Philadelphia had the Main Line of Public Works---a state-owned patchwork of canals,
+inclined planes, and short railroad segments that could move passengers from Philadelphia to
+Pittsburgh in about three and a half days, but at a cost and inconvenience that made it
+increasingly uncompetitive. The inclined planes of the Allegheny Portage Railroad, which used
+stationary steam engines and cables to haul canal boats over the mountain in sections, were a
+marvel of ingenuity but a commercial bottleneck.
+
+On April~13, 1846, Governor Francis~R.~Shunk signed the charter for the Pennsylvania Railroad,
+authorizing the new company to build an all-rail line from Harrisburg to Pittsburgh. The impetus
+was blunt: Philadelphia needed a route to the west that could match the Erie Canal's costs and
+the B\&O's speed, or the city would be left behind. Construction began in 1847, and the first
+section opened from Harrisburg west to Lewistown on September~1, 1849.
+
+The man who would shape the route, and thereby shape the geography of central Pennsylvania for
+the next century, was John Edgar Thomson. Born in 1808, Thomson had honed his engineering skills
+on the Georgia Railroad before being appointed the PRR's chief engineer on April~9, 1847. He
+would later serve as the company's third president, from 1852 until his death in 1874, during
+which time he made the Pennsylvania Railroad the largest business enterprise in the world.
+
+\subsection{Thomson's Routing Decision}
+\label{sec:thomson-route}
+
+Thomson's first and most consequential task was to select a route across the mountains. In 1839,
+the Commonwealth had commissioned Colonel Charles~L.~Schlatter to survey a direct rail route
+without inclined planes. Schlatter produced three proposals---a northern route, a southern route,
+and a ``middle route''---but the state took no action. When Thomson was appointed in 1847, he
+re-surveyed and refined the middle route, which followed the valleys of the Susquehanna and
+Juniata rivers.
+
+The logic was elegant. The Susquehanna flows southward from central Pennsylvania to the
+Chesapeake; the Juniata, one of its major tributaries, flows eastward out of the Allegheny
+Front. By following the Susquehanna north from Harrisburg to its confluence with the Juniata,
+then turning west along the Juniata valley, Thomson could maintain nearly level grades for over
+a hundred miles---all the way to the foot of the Allegheny escarpment. The river had done the
+work of erosion over millions of years; Thomson merely had to lay track along the valley floor.
+
+The problem came at the end of the Juniata valley, where the mountains rose abruptly. A direct
+alignment from the valley floor to the crest of the Allegheny ridge---a straight line from what
+would become Altoona to the summit near Gallitzin---would have required a grade of approximately
+4.5\%, far beyond the capacity of any adhesion locomotive then in existence or foreseeable. The
+mountain had to be climbed, but it could not be climbed head-on.
+
+\subsection{Horseshoe Curve: Trading Distance for Grade}
+\label{sec:horseshoe-curve}
+
+Thomson's solution was to trade distance for grade. Instead of a direct ascent, the line would
+leave the Juniata valley at Altoona and head southwest along Burgoon Run, hugging the
+mountainside to Kittanning Point, where it would swing around a massive horseshoe-shaped curve
+that reversed the train's direction by 220~degrees before continuing westward at a manageable
+grade. The curve added miles to the route, but it kept the gradient below 1.8\%---within the
+capacity of the locomotives of the day, albeit at the very edge of their abilities.
+
+\emph{Horseshoe Curve} opened on February~15, 1854. Its specifications are a monument to the
+precision of mid-nineteenth-century civil engineering:
+
+\begin{center}
+\begin{tabularx}{0.85\textwidth}{l X}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Total length & 2,375 feet (724~m) \\
+Width across chord & approximately 1,300 feet (400~m) \\
+Total arc & 220 degrees \\
+Curvature & 9\textdegree 15' per 100 feet \\
+Grade & 1.8\% (historically); 1.45\% (PRR records); 1.34\% (Norfolk Southern modern survey) \\
+Elevation, east end & 1,594 feet \\
+Elevation, west end & 1,716 feet \\
+Elevation gain & 122 feet \\
+Northern curve radius & 637 feet \\
+Southern curve radius & 609 feet \\
+\hline
+\end{tabularx}
+\end{center}
+
+\Cref{fig:horseshoe-plan} presents a plan-view diagram of the curve's geometry.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[scale=1.0, >=Stealth]
+    % --- Horseshoe Curve plan view (220-degree arc) ---
+    % Center of the arc
+    \coordinate (C) at (0,0);
+    % The arc runs from roughly -110 degrees to +110 degrees (220 total)
+    % Orient so the opening faces roughly east (toward Altoona)
+    \def\Rinner{3.0}
+    \def\Router{3.3}
+    \def\startang{-20}
+    \def\endang{200}
+    % Draw roadbed (filled band)
+    \fill[knuthgray!15]
+      (\startang:\Rinner) arc[start angle=\startang, end angle=\endang, radius=\Rinner]
+      -- (\endang:\Router) arc[start angle=\endang, end angle=\startang, radius=\Router]
+      -- cycle;
+    % Rail lines
+    \draw[very thick, knuthblue] (\startang:\Rinner) arc[start angle=\startang, end angle=\endang, radius=\Rinner];
+    \draw[very thick, knuthblue] (\startang:\Router) arc[start angle=\startang, end angle=\endang, radius=\Router];
+    % Ties (tick marks across the track)
+    \foreach \a in {-15,-5,...,195} {
+      \draw[knuthgray!50, line width=0.6pt] (\a:\Rinner) -- (\a:\Router);
+    }
+    % --- Approach and exit tangent tracks ---
+    % Approach from Altoona (lower right, roughly east-southeast)
+    \coordinate (appStart) at (\startang:\Router);
+    \coordinate (appEnd) at ($(appStart) + (\startang+180:2.5)$);
+    \coordinate (appStartI) at (\startang:\Rinner);
+    \coordinate (appEndI) at ($(appStartI) + (\startang+180:2.5)$);
+    \fill[knuthgray!15] (appStart) -- (appEnd) -- (appEndI) -- (appStartI) -- cycle;
+    \draw[very thick, knuthblue] (appStart) -- (appEnd);
+    \draw[very thick, knuthblue] (appStartI) -- (appEndI);
+    % Approach label
+    \node[font=\small\bfseries, knuthblue, rotate=-20] at ($(appEnd)!0.5!(appEndI) + (\startang+180:0.4)$)
+      {$\longleftarrow$ From Altoona};
+    % Exit toward Gallitzin (upper right)
+    \coordinate (exStart) at (\endang:\Router);
+    \coordinate (exEnd) at ($(exStart) + (\endang-180:2.5)$);
+    \coordinate (exStartI) at (\endang:\Rinner);
+    \coordinate (exEndI) at ($(exStartI) + (\endang-180:2.5)$);
+    \fill[knuthgray!15] (exStart) -- (exEnd) -- (exEndI) -- (exStartI) -- cycle;
+    \draw[very thick, knuthblue] (exStart) -- (exEnd);
+    \draw[very thick, knuthblue] (exStartI) -- (exEndI);
+    % Exit label
+    \node[font=\small\bfseries, knuthblue, rotate=20] at ($(exEnd)!0.5!(exEndI) + (\endang-180:0.4)$)
+      {To Gallitzin $\longrightarrow$};
+    % --- Dimension annotations ---
+    % Arc angle
+    \draw[thick, knuthorange, <->] (30:2.2) arc[start angle=30, end angle=170, radius=2.2];
+    \node[font=\small\bfseries, knuthorange] at (100:1.7) {220\textdegree};
+    % Width across chord (horizontal dimension)
+    \draw[thin, knuthgray, dashed] (90:\Router) -- (90:4.5);
+    \draw[thin, knuthgray, dashed] (90:{-\Router}) -- (90:-0.3);
+    \draw[thick, knuthred, <->] (-0.15, -0.1) -- (-0.15, 3.35);
+    \node[font=\footnotesize\bfseries, knuthred, rotate=90, anchor=south] at (-0.45, 1.6) {${\sim}1{,}300$\,ft};
+    % Length annotation
+    \node[draw=knuthorange, fill=knuthorange!8, rounded corners=3pt,
+          font=\footnotesize, text width=3.8cm, align=left]
+      at (-4.5, 1.5)
+      {\textbf{Horseshoe Curve}\\[2pt]
+       Arc: 2,375\,ft\\
+       Width: ${\sim}$1,300\,ft\\
+       Grade: 1.8\%\\
+       Opened: Feb.\ 15, 1854};
+    % North arrow
+    \draw[thick, ->] (4.2, 3.0) -- (4.2, 3.8) node[above, font=\footnotesize] {N};
+    % Kittanning Point label
+    \node[font=\footnotesize, knuthgray] at (0, -1.2) {Kittanning Point};
+  \end{tikzpicture}
+  \caption{Horseshoe Curve in plan view.  By swinging 220~degrees around
+  Kittanning Point, Thomson tripled the climbing distance between Altoona
+  and the Gallitzin summit, converting a~4.5\% direct ascent---far beyond
+  any locomotive's grip---into a~1.8\% grade that heavy freight trains
+  still climb today.}
+  \label{fig:horseshoe-plan}
+\end{figure}
+
+\noindent Beyond the curve, the line continued climbing at up to 1.85\% for twelve miles from
+Altoona to the summit at Gallitzin, where the 3,612-foot Gallitzin Tunnels bored through the
+crest of the Allegheny ridge. The descent on the western side to Johnstown was more moderate,
+and from Johnstown the route followed river valleys again to Pittsburgh.
+
+Simple arithmetic explains why the curve was unavoidable. The elevation difference
+between Altoona (approximately 1,170~feet) and the Gallitzin summit (approximately 2,160~feet)
+is roughly 990~feet over a straight-line distance of about four miles---a gradient of nearly
+4.5\%. By extending the climbing distance to twelve miles through the horseshoe alignment,
+Thomson reduced the average grade to about 1.6\%, with the steepest sustained segment at 1.8\%.
+The difference between 4.5\% and 1.8\% was the difference between an impossible railroad and a
+profitable one.
+
+The Horseshoe Curve replaced the Allegheny Portage Railroad's cumbersome system of ten inclined
+planes and stationary steam engines, and the effect on travel times was transformative. The
+journey from Philadelphia to Pittsburgh, which had taken approximately a week by stagecoach and
+three and a half days by the Main Line of Public Works, now took about fifteen
+hours.\footnote{Some sources give thirteen hours for the fastest PRR services in the late 1850s.
+The precise time varied with the era and the service class.}
+
+During the first half of the twentieth century, Horseshoe Curve was celebrated as one of the
+engineering ``Wonders of the World,'' listed alongside the Panama Canal, the Empire State
+Building, and the San Francisco--Oakland Bay Bridge. In 1956, the \emph{Altoona Tribune} noted
+that the Curve had been dropped from the list, but its stature as a feat of civil engineering
+remains: it was designated a National Historic Landmark in 1966 and a National Historic Civil
+Engineering Landmark by the American Society of Civil Engineers in 2004.
+
+\subsection{Building the Curve: Irish Labor and Mountain Rock}
+\label{sec:irish-labor}
+
+The Horseshoe Curve was built not by machines but by men---approximately 450 of them, nearly all
+Irish immigrants. A display at the National Historic Landmark identifies the workers as ``former
+mine workers, mostly from counties Cork, Mayo and Antrim.'' They arrived in central Pennsylvania
+in the early 1850s, driven from Ireland by the Great Famine of 1845--1855, which killed over a
+million people and forced another million and a half to emigrate. The counties from which the
+Horseshoe Curve laborers came were among the hardest hit: Mayo alone lost over 140,000
+people---29\% of its population---to death and emigration during the Famine years.
+
+The work was done entirely by hand: picks, shovels, mules, carts, and some blasting powder, but
+no machinery of any kind. The laborers shaved the faces of adjoining mountains and used the
+spoil to fill two ravines, creating the curved embankment on which the track was laid. They
+were paid twenty-five cents per hour for a twelve-hour day---three dollars, roughly equivalent to
+about \$110 in 2024 dollars by some estimates.\footnote{Wage equivalence is approximate, based on CPI
+adjustments. Actual purchasing power comparisons between 1850s rural Pennsylvania and the modern
+economy are inherently imprecise.} The work was dangerous, physically punishing, and performed
+in the face of widespread anti-Irish sentiment that would find its fullest political expression
+in the Know-Nothing movement of the mid-1850s.
+
+These men built more than a curve. They built the economic foundation of a city that did not yet
+exist.
+
+\subsection{Altoona: A~City Called into Being}
+\label{sec:altoona-founding}
+
+Where does a~city come from when there is no river, no crossroads, no harbor---nothing but
+a~220-acre farm owned by David Robeson in the Logan Valley at the foot of the Allegheny
+escarpment? The answer, in Altoona's case, is pure operational
+necessity. The Pennsylvania Railroad chose this site for its principal shop and maintenance
+complex because it was the last level ground before the mountain climb began. Locomotives that had hauled trains across
+the relatively gentle Juniata valley would need servicing, and the heavy mountain grades ahead
+demanded specialized power and maintenance facilities.
+
+In 1849, the PRR began developing the site. Robeson's farm was sold to Archibald Wright of
+Philadelphia, whose son, John~A.~Wright, laid out the property into building lots. The railroad
+did not merely build shops; it built a city. Streets were platted, houses erected, churches
+established, and schools opened. The PRR created the city's fire department, moved the hospital
+to a site nearer the shop gates, sponsored a city band, and constructed Cricket Field, a sports
+complex. In 1853---a year before the Horseshoe Curve even opened---the railroad built the
+Mechanic's Library, described as the first industrial library in the nation, which survives today
+as the Altoona Area Public Library.
+
+Altoona was incorporated as a borough on February~6, 1854, and elevated to city status in
+1867--1868. Its growth was explosive:
+
+\begin{center}
+\begin{tabularx}{0.6\textwidth}{l X}
+\hline
+\textbf{Year} & \textbf{Population} \\
+\hline
+1854 & approximately 2,000 \\
+1870 & approximately 10,000 \\
+1880 & approximately 20,000 \\
+1900 & approximately 39,000 \\
+1930 (peak) & 82,054 \\
+2020 & 43,963 \\
+\hline
+\end{tabularx}
+\end{center}
+
+\noindent The Civil War accelerated the city's growth enormously: Altoona's forges and shops
+produced locomotives vital to Union logistics, and in September~1862, the city hosted the War
+Governors' Conference, at which thirteen Union governors convened at the Logan House Hotel to
+endorse Abraham Lincoln's Emancipation Proclamation. By the war's end, Altoona was established
+as one of the most strategically important industrial centers in the North.
+
+\subsection{The Company Town at Its Zenith}
+\label{sec:company-town}
+
+The Altoona Works grew into the largest railroad shop complex in the world. By the 1920s, the
+facility comprised 122 buildings spread across 218~acres of yards with 37~acres of indoor
+workshop floor space. The PRR built thousands of its own locomotives at Altoona---the first in
+1866, the last in 1946---along with passenger cars, freight cars, and virtually every type of
+railroad equipment.\footnote{Sources disagree on the total number of locomotives built at
+Altoona: figures of 6,783 and 7,873 both appear in reputable references. The discrepancy may
+reflect different counting methods for rebuilds versus new construction.}
+
+The workforce was immense. At its peak in the early twentieth century, the Altoona Works employed
+approximately 15,000--16,000 people. The city's industrial dependence on a single employer
+reached an extraordinary concentration: by 1925, 14,000 of the 17,000 industrial workers in
+the Altoona area were employees of the Pennsylvania Railroad. The PRR was not merely the city's
+largest employer; it was, for practical purposes, the city's \emph{only} employer of industrial
+labor.
+
+The immigrants who filled the shops came from across Europe. The initial Irish contingent,
+descendants and compatriots of the Horseshoe Curve builders, were joined by Germans and, later,
+by Italians---drawn by the promise of steady wages in a nation pushing westward. The housing
+stock reflected the social hierarchy of the railroad: narrow, tall Victorian row houses for
+workers clustered near the shop gates, where life revolved around shift changes and the sound of
+the shop whistle; more substantial homes in the managerial style for foremen and supervisors;
+and the occasional grander residence for executives.
+
+The PRR's involvement in civic life was comprehensive and, by modern standards, paternalistic.
+The railroad built or funded schools, churches, housing, a hospital, a library, fire services,
+sports facilities, golf courses, and restaurants. Streetcar lines radiated from the shop gates,
+connecting residential neighborhoods to the workplace. The entire city was, in the most literal
+sense, a company town---one whose existence was predicated on a single economic fact: the
+Allegheny Mountains required that locomotives be serviced, crewed, and sometimes doubled before
+and after the mountain grades, and that work had to be done somewhere. Altoona was that somewhere,
+and everything else followed.
+
+\subsection{The PRR as ``Standard Railroad of the World''}
+\label{sec:standard-railroad}
+
+The Pennsylvania Railroad's nickname---the ``Standard Railroad of the World''---reflected not
+just its size but its philosophy of standardization. While other railroads purchased locomotives
+and equipment in small lots from various manufacturers, the PRR designed and built its own
+equipment at Altoona, producing huge numbers of standardized locomotive classes, car designs,
+and hardware. This approach reduced costs, simplified maintenance, and gave the railroad a
+uniformity of appearance and operation that impressed observers worldwide.
+
+By 1882, the PRR was the largest corporation in the world, measured by both traffic and revenue.
+In the 1920s, at the height of the railroad era, it operated 6,700 trains per day and carried
+10\% of all freight and 20\% of all passenger traffic in the United States. Its network, built
+on the foundation of Thomson's Juniata valley route and the Horseshoe Curve, stretched from New
+York and Washington to Chicago and St.~Louis, encompassing some 800 subsidiary and affiliated
+railroad companies. And at the heart of this empire---geographically and operationally---sat
+Altoona, a city that owed every school, every church, every paycheck, and its very existence
+to the fact that a locomotive could not climb a 4.5\% grade, but \emph{could} manage 1.8\%.
+
+The arc from physics to geography to urban form was complete. A~coefficient of friction, a~grade
+resistance formula, and a~ruling-grade constraint had combined with the specific topography of
+the Allegheny Front to produce a~city of 82,000 people where, a~generation earlier, there had
+been a~single farmstead. Altoona was not unique---the railroads created dozens of such
+towns---but it was the purest case: a~metropolis conjured from a~coefficient. The question now
+is whether this pattern of conjuring and doom played out systematically, or whether Altoona was
+merely a~lucky exception.
